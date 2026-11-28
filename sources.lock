@@ -43,7 +43,7 @@ pecl-mongodb 2.5.9 9ecf4f6005e1adbb0e5c59c55ff2e9c8347983060aac472043ee3b8570e81
 pecl-xdebug-php86 5e19866c1766 a11d140cb67da8920df0a063c4d77b893b71b0195bb96f871c5f5915e0544ec8 https://github.com/xdebug/xdebug/archive/5e19866c1766e38c527f9f94faa170370dc4209f.tar.gz
 pecl-pcov-php86 3795c08561d6 29e9a0ef0e717305c98aac05b1530dba2c3f05caf7ecdd3f9db50faf51ef1073 https://github.com/krakjoe/pcov/archive/3795c08561d69ca7f55f693492de59a65a6a182d.tar.gz
 pecl-redis-php86 6.4.0RC1 876434dff29603c83e33cb69bbcfdcff1f7846d968a396436b6c026cc15fc492 https://pecl.php.net/get/redis-6.4.0RC1.tgz
-pecl-apcu-php86 fb2c942552a3 7f9d03dfabaf5961021c529f48a61386b73cd697cbacd410008ec32bc2d038c6 https://github.com/krakjoe/apcu/archive/fb2c942552a3f5dab7f4dea4afb5cf0831222c57.tar.gz
+pecl-apcu-php86 cafbd6c5a47f af7511018a569eea3d25c3de089772591ff231932c48f3f9c7d578b0ff381a40 https://github.com/krakjoe/apcu/archive/cafbd6c5a47f15c85bb9c5a355478639a3538f36.tar.gz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 55ed2e9fda26 81a24f34334cb620ea16ed563afdc3b61b60ab321f2d817dd0412a8f20ddedf6 https://github.com/Imagick/imagick/archive/55ed2e9fda264395636a2e27e51f31673f5566ab.tar.gz
 pecl-memcached-php86 0b52d3657140 464238bc82b70dde84b8ae40bf4bb466281b976e545fd67b8ab2af83bd0b1448 https://github.com/php-memcached-dev/php-memcached/archive/0b52d3657140750fa0eddd20cdbfc6edc8fbdadd.tar.gz
