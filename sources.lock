@@ -42,7 +42,7 @@ pecl-memcached 3.4.0 c163434eb0da97c8f45c7ad41d979d381f8b81c49402b1b90b063987fb3
 pecl-mongodb 2.5.9 9ecf4f6005e1adbb0e5c59c55ff2e9c8347983060aac472043ee3b8570e816f3 https://pecl.php.net/get/mongodb-2.5.9.tgz
 pecl-xdebug-php86 5e19866c1766 a11d140cb67da8920df0a063c4d77b893b71b0195bb96f871c5f5915e0544ec8 https://github.com/xdebug/xdebug/archive/5e19866c1766e38c527f9f94faa170370dc4209f.tar.gz
 pecl-pcov-php86 3795c08561d6 29e9a0ef0e717305c98aac05b1530dba2c3f05caf7ecdd3f9db50faf51ef1073 https://github.com/krakjoe/pcov/archive/3795c08561d69ca7f55f693492de59a65a6a182d.tar.gz
-pecl-redis-php86 6.4.0RC1 876434dff29603c83e33cb69bbcfdcff1f7846d968a396436b6c026cc15fc492 https://pecl.php.net/get/redis-6.4.0RC1.tgz
+pecl-redis-php86 6.4.0RC2 bfa6d7655587287a5bfea1750fab245bcf7c5d68d842ceb9dc1c95cd7d22cf7d https://pecl.php.net/get/redis-6.4.0RC2.tgz
 pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077299e3f0afb370 https://github.com/krakjoe/apcu/archive/5f76aa6322da038885e4eeb2b59f9708a4266206.tar.gz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 892c82d3ae3c e0fd6f2dc9dbe6c1605b46e192c2162d9eb3f53852bc7248b462c9013a910df8 https://github.com/Imagick/imagick/archive/892c82d3ae3cbdc88d7949e0bab089f64313ed86.tar.gz
@@ -59,8 +59,8 @@ nghttp2 1.71.0 c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116 
 redis-7.2 7.2.17 07c679c013fd82513299733bddf91999bbbc830351ec9ea985a533b09a595d76 https://download.redis.io/releases/redis-7.2.17.tar.gz
 redis-8.2 8.2.11 fba14b77c4bdcb2d5418b6741fc0cdaac4b78bc73eab9b2e5f3c255d597f16fa https://download.redis.io/releases/redis-8.2.11.tar.gz
 redis-8 8.12.0 b0100a879b2d45dc97d8fda941127609d648f8913008db1b65a2f72a8ae36c8b https://download.redis.io/releases/redis-8.12.0.tar.gz
-mailpit 1.34.0 32933e0bd17e9738f19ab2eb5ec4d50e183448c9f29ba97e762d418a0f72e854 https://github.com/axllent/mailpit/releases/download/v1.34.0/mailpit-darwin-arm64.tar.gz
-mailpit-source 1.34.0 82e31ccc0069685f8794ea0d781cbf147f717633d3bd0f442883ab36ee6308c3 https://github.com/axllent/mailpit/archive/refs/tags/v1.34.0.tar.gz
+mailpit 1.34.1 78d38a3a625d52133cc1542fda6f2936eae9e27b21996b89ca777a85d906144e https://github.com/axllent/mailpit/releases/download/v1.34.1/mailpit-darwin-arm64.tar.gz
+mailpit-source 1.34.1 216eeda7878a1f1a68036c443b7f8b6448315e7bdf538677e8197f5e416d6ae4 https://github.com/axllent/mailpit/archive/refs/tags/v1.34.1.tar.gz
 cloudflared 2026.11.2 f6d58eeec91ad1ec5fd1f7e4a587303772929b2625be5d24068033851c36ff55 https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-darwin-arm64.tgz
 cloudflared-source 2026.11.2 e135894809a639d248f46636088ea8b659ed4d063be4873a541b2d9c2de36790 https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.11.2.tar.gz
 mongodb-tools 100.20.1 2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip
@@ -91,8 +91,8 @@ protobuf-c 1.5.2 e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d2
 protobuf 21.12 4eab9b524aa5913c6fffb20b2a8abf5ef7f95a80bc0701f3a6dbb4c607f73460 https://github.com/protocolbuffers/protobuf/releases/download/v21.12/protobuf-cpp-3.21.12.tar.gz
 boost 1.92.0 ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411 https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz
 node-22 22.23.5 d0c68c321161bb2c6483efea9a343010dea8e5e7f60d73c6a7eba140016d662f https://nodejs.org/dist/v22.23.5/node-v22.23.5-darwin-arm64.tar.xz
-node-24 24.22.3 1d64136c8a43d648d1b3bad10797a4c995b1ca032d2bde8799de43b37f058fe5 https://nodejs.org/dist/v24.22.3/node-v24.22.3-darwin-arm64.tar.xz
-node-26 26.13.1 af6202f5370a3a5209e85dc543758dfd9f44c8726626a236730cd603a67a8559 https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-arm64.tar.xz
+node-24 24.23.0 4826b81554389e505b393282725544a0dbf3604701d6a1f3701810632200c017 https://nodejs.org/dist/v24.23.0/node-v24.23.0-darwin-arm64.tar.xz
+node-26 26.14.0 57b68150e469154b550b3c7cc37311c53daeeb8517641d601e40c53e4c8ce26a https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.xz
 mongodb-7.0 7.0.48 e276808c384259de99c39163147d8814f2b42e39ee1283cada29a8753fc3eb04 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-7.0.48.tgz
 mongodb-8.0 8.0.38 5c372533187a7789b6b2f4d7856f0651557dfbed572dbe5f4c23f43578fc74df https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.38.tgz
 mongodb-9.0 9.0.8 8e057ec463a52cfdea4b1b8f5d5108a622d9116dfff76332854b3627db772833 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-9.0.8.tgz
