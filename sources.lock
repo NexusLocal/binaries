@@ -40,7 +40,7 @@ pecl-yaml 2.3.0 bc8404807a3a4dc896b310af21a7f8063aa238424ff77f27eb6ffa88b5874b8a
 pecl-mailparse 3.2.1 a9f092ae84f32f15149a09a9a278bb20d3794cbfb57893eab4933814d7ab2fd5 https://pecl.php.net/get/mailparse-3.2.1.tgz
 pecl-memcached 3.4.0 c163434eb0da97c8f45c7ad41d979d381f8b81c49402b1b90b063987fb37972e https://pecl.php.net/get/memcached-3.4.0.tgz
 pecl-mongodb 2.5.9 9ecf4f6005e1adbb0e5c59c55ff2e9c8347983060aac472043ee3b8570e816f3 https://pecl.php.net/get/mongodb-2.5.9.tgz
-pecl-xdebug-php86 5e19866c1766 a11d140cb67da8920df0a063c4d77b893b71b0195bb96f871c5f5915e0544ec8 https://github.com/xdebug/xdebug/archive/5e19866c1766e38c527f9f94faa170370dc4209f.tar.gz
+pecl-xdebug-php86 61a5212380bb 8631c07be81319b21ddf1c345d4ffe6340f32566544b63b5b7617f76cc4b760f https://github.com/xdebug/xdebug/archive/61a5212380bbd6f4f173ac4b869ba43fc8f5168f.tar.gz
 pecl-pcov-php86 3795c08561d6 29e9a0ef0e717305c98aac05b1530dba2c3f05caf7ecdd3f9db50faf51ef1073 https://github.com/krakjoe/pcov/archive/3795c08561d69ca7f55f693492de59a65a6a182d.tar.gz
 pecl-redis-php86 6.4.0RC2 bfa6d7655587287a5bfea1750fab245bcf7c5d68d842ceb9dc1c95cd7d22cf7d https://pecl.php.net/get/redis-6.4.0RC2.tgz
 pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077299e3f0afb370 https://github.com/krakjoe/apcu/archive/5f76aa6322da038885e4eeb2b59f9708a4266206.tar.gz
