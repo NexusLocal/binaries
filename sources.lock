@@ -37,7 +37,7 @@ pecl-redis 6.3.0 0d5141f634bd1db6c1ddcda053d25ecf2c4fc1c395430d534fd3f8d51dd7f0b
 pecl-igbinary 938c05d3eb95 b7d0b2f7062f3d06d227a687c9b271df84657e306cf6e444458751c489f422e6 https://github.com/igbinary/igbinary/archive/938c05d3eb953663b20f4bcc7ca5b4cafb249b52.tar.gz
 pecl-apcu 5.1.28 ca9c1820810a168786f8048a4c3f8c9e3fd941407ad1553259fb2e30b5f057bf https://pecl.php.net/get/apcu-5.1.28.tgz
 pecl-yaml 2.3.0 bc8404807a3a4dc896b310af21a7f8063aa238424ff77f27eb6ffa88b5874b8a https://pecl.php.net/get/yaml-2.3.0.tgz
-pecl-mailparse 3.2.1 a9f092ae84f32f15149a09a9a278bb20d3794cbfb57893eab4933814d7ab2fd5 https://pecl.php.net/get/mailparse-3.2.1.tgz
+pecl-mailparse 3.2.2 3d7219423e72e01bc525b2b3307724ebf5820aba642a122cbd4876f50c1db073 https://pecl.php.net/get/mailparse-3.2.2.tgz
 pecl-memcached 3.4.0 c163434eb0da97c8f45c7ad41d979d381f8b81c49402b1b90b063987fb37972e https://pecl.php.net/get/memcached-3.4.0.tgz
 pecl-mongodb 2.5.10 59a303f897de8cd865f0704ae35cc07ea7dec5b7f59cc674e0e4a2ca79cc4e12 https://pecl.php.net/get/mongodb-2.5.10.tgz
 pecl-xdebug-php86 61a5212380bb 8631c07be81319b21ddf1c345d4ffe6340f32566544b63b5b7617f76cc4b760f https://github.com/xdebug/xdebug/archive/61a5212380bbd6f4f173ac4b869ba43fc8f5168f.tar.gz
@@ -61,8 +61,8 @@ redis-8.2 8.2.11 fba14b77c4bdcb2d5418b6741fc0cdaac4b78bc73eab9b2e5f3c255d597f16f
 redis-8 8.12.0 b0100a879b2d45dc97d8fda941127609d648f8913008db1b65a2f72a8ae36c8b https://download.redis.io/releases/redis-8.12.0.tar.gz
 mailpit 1.34.1 78d38a3a625d52133cc1542fda6f2936eae9e27b21996b89ca777a85d906144e https://github.com/axllent/mailpit/releases/download/v1.34.1/mailpit-darwin-arm64.tar.gz
 mailpit-source 1.34.1 216eeda7878a1f1a68036c443b7f8b6448315e7bdf538677e8197f5e416d6ae4 https://github.com/axllent/mailpit/archive/refs/tags/v1.34.1.tar.gz
-cloudflared 2026.11.2 f6d58eeec91ad1ec5fd1f7e4a587303772929b2625be5d24068033851c36ff55 https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-darwin-arm64.tgz
-cloudflared-source 2026.11.2 e135894809a639d248f46636088ea8b659ed4d063be4873a541b2d9c2de36790 https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.11.2.tar.gz
+cloudflared 2026.12.0 898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60 https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-darwin-arm64.tgz
+cloudflared-source 2026.12.0 9fc06845ea8ca992ecdfb08874253a38020bb978693b4446822f8f004d19547f https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.0.tar.gz
 mongodb-tools 100.20.1 2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip
 mysql-8.0 8.0.46 6ca4a361a45f5019fbf6d500997986b4aaf6f0e30ff9c41179d1e8ecd635f3db https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-8.0.46-macos15-arm64.tar.gz
 mysql-8.4 8.4.13 f324f8950e24d4147470bbc6a6ef0b90ef93b91d3fc74154b3d2ba085b44912a https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13-macos15-arm64.tar.gz
