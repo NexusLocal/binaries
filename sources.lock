@@ -57,7 +57,7 @@ apr 1.7.6 49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32 https
 apr-util 1.6.6 aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918 https://archive.apache.org/dist/apr/apr-util-1.6.6.tar.bz2
 nghttp2 1.71.0 c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116 https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz
 redis-7.2 7.2.17 07c679c013fd82513299733bddf91999bbbc830351ec9ea985a533b09a595d76 https://download.redis.io/releases/redis-7.2.17.tar.gz
-redis-8.2 8.2.11 fba14b77c4bdcb2d5418b6741fc0cdaac4b78bc73eab9b2e5f3c255d597f16fa https://download.redis.io/releases/redis-8.2.11.tar.gz
+redis-8.2 8.2.12 f697480067cb8ca05fc3a54e586c6d1f9ada6efd66b33b47d3561af098ef9bb2 https://download.redis.io/releases/redis-8.2.12.tar.gz
 redis-8 8.12.1 cc8664f360d88e96d1a8ab49c389becf212a8701d0333d3d39feea4f0f8ca8b6 https://download.redis.io/releases/redis-8.12.1.tar.gz
 mailpit 1.34.1 78d38a3a625d52133cc1542fda6f2936eae9e27b21996b89ca777a85d906144e https://github.com/axllent/mailpit/releases/download/v1.34.1/mailpit-darwin-arm64.tar.gz
 mailpit-source 1.34.1 216eeda7878a1f1a68036c443b7f8b6448315e7bdf538677e8197f5e416d6ae4 https://github.com/axllent/mailpit/archive/refs/tags/v1.34.1.tar.gz
