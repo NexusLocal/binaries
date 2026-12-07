@@ -42,7 +42,7 @@ pecl-memcached 3.4.0 c163434eb0da97c8f45c7ad41d979d381f8b81c49402b1b90b063987fb3
 pecl-mongodb 2.5.10 59a303f897de8cd865f0704ae35cc07ea7dec5b7f59cc674e0e4a2ca79cc4e12 https://pecl.php.net/get/mongodb-2.5.10.tgz
 pecl-xdebug-php86 61a5212380bb 8631c07be81319b21ddf1c345d4ffe6340f32566544b63b5b7617f76cc4b760f https://github.com/xdebug/xdebug/archive/61a5212380bbd6f4f173ac4b869ba43fc8f5168f.tar.gz
 pecl-pcov-php86 3795c08561d6 29e9a0ef0e717305c98aac05b1530dba2c3f05caf7ecdd3f9db50faf51ef1073 https://github.com/krakjoe/pcov/archive/3795c08561d69ca7f55f693492de59a65a6a182d.tar.gz
-pecl-redis-php86 6.4.0RC2 bfa6d7655587287a5bfea1750fab245bcf7c5d68d842ceb9dc1c95cd7d22cf7d https://pecl.php.net/get/redis-6.4.0RC2.tgz
+pecl-redis-php86 6.4.0RC3 c5d77fdc847ace8168e5aa6167257d0c5fd0e4eda12c27477733f1548fd98b92 https://pecl.php.net/get/redis-6.4.0RC3.tgz
 pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077299e3f0afb370 https://github.com/krakjoe/apcu/archive/5f76aa6322da038885e4eeb2b59f9708a4266206.tar.gz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 892c82d3ae3c e0fd6f2dc9dbe6c1605b46e192c2162d9eb3f53852bc7248b462c9013a910df8 https://github.com/Imagick/imagick/archive/892c82d3ae3cbdc88d7949e0bab089f64313ed86.tar.gz
@@ -96,5 +96,5 @@ node-26 26.14.0 57b68150e469154b550b3c7cc37311c53daeeb8517641d601e40c53e4c8ce26a
 mongodb-7.0 7.0.48 e276808c384259de99c39163147d8814f2b42e39ee1283cada29a8753fc3eb04 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-7.0.48.tgz
 mongodb-8.0 8.0.38 5c372533187a7789b6b2f4d7856f0651557dfbed572dbe5f4c23f43578fc74df https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.38.tgz
 mongodb-9.0 9.0.8 8e057ec463a52cfdea4b1b8f5d5108a622d9116dfff76332854b3627db772833 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-9.0.8.tgz
-imagemagick 7.1.2-36 5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167 https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-36.tar.gz
+imagemagick 7.1.2-37 197726f9d5834a74efcf31846edcada92ff9a939045916c1a2b267d5830fadb0 https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-37.tar.gz
 pecl-imagick 3.8.1 3a3587c0a524c17d0dad9673a160b90cd776e836838474e173b549ed864352ee https://pecl.php.net/get/imagick-3.8.1.tgz
