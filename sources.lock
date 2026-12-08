@@ -1,6 +1,6 @@
 cmake 4.5.1 e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz
 ninja 1.13.2 c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip
-go 1.27.4 91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4 https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz
+go 1.27.5 fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0 https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz
 pkgconf 3.0.11 d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4 https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz
 openssl 3.5.10 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03 https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
 pcre2 10.49 53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384 https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2
@@ -49,7 +49,7 @@ pecl-imagick-php86 892c82d3ae3c e0fd6f2dc9dbe6c1605b46e192c2162d9eb3f53852bc7248
 pecl-memcached-php86 0b52d3657140 464238bc82b70dde84b8ae40bf4bb466281b976e545fd67b8ab2af83bd0b1448 https://github.com/php-memcached-dev/php-memcached/archive/0b52d3657140750fa0eddd20cdbfc6edc8fbdadd.tar.gz
 composer 2.11.3 04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec https://getcomposer.org/download/2.11.3/composer.phar
 wp-cli 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
-wordpress 7.1.5 cd44160a3fcce179fe170331132fcfc05e84e2f9284e2aad38df2aea6edaeab1 https://downloads.wordpress.org/release/wordpress-7.1.5.zip
+wordpress 7.2 1c2cc8b25bf47aedc0bf5efcdd3188280cadab326ef40f2f90f84940517889a7 https://downloads.wordpress.org/release/wordpress-7.2.zip
 sqlite-database-integration 3.2.0 e2878e7b130cdd607fdd7b5f39991383c8d8452944202f3c20aa9d2860a2377c https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.0.zip
 openldap 2.6.16 8d8452bc3f56aa7a392c62dd377733f83d1314eed6c52fe44028439a3bb4df18 https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz
 httpd 2.4.71 2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62 https://archive.apache.org/dist/httpd/httpd-2.4.71.tar.bz2
@@ -58,7 +58,7 @@ apr-util 1.6.6 aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918 
 nghttp2 1.71.0 c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116 https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz
 redis-7.2 7.2.17 07c679c013fd82513299733bddf91999bbbc830351ec9ea985a533b09a595d76 https://download.redis.io/releases/redis-7.2.17.tar.gz
 redis-8.2 8.2.12 f697480067cb8ca05fc3a54e586c6d1f9ada6efd66b33b47d3561af098ef9bb2 https://download.redis.io/releases/redis-8.2.12.tar.gz
-redis-8 8.12.1 cc8664f360d88e96d1a8ab49c389becf212a8701d0333d3d39feea4f0f8ca8b6 https://download.redis.io/releases/redis-8.12.1.tar.gz
+redis-8 8.12.2 4e8d8d5d9922eff2357a1c091bf1dc88438c3cded5dd1a826b38d0a8dd667c00 https://download.redis.io/releases/redis-8.12.2.tar.gz
 mailpit 1.34.1 78d38a3a625d52133cc1542fda6f2936eae9e27b21996b89ca777a85d906144e https://github.com/axllent/mailpit/releases/download/v1.34.1/mailpit-darwin-arm64.tar.gz
 mailpit-source 1.34.1 216eeda7878a1f1a68036c443b7f8b6448315e7bdf538677e8197f5e416d6ae4 https://github.com/axllent/mailpit/archive/refs/tags/v1.34.1.tar.gz
 cloudflared 2026.12.0 898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60 https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-darwin-arm64.tgz
@@ -81,7 +81,7 @@ postgresql-16 16.16 9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87
 postgresql-17 17.12 9cf136a703d8ee2f83465c43be4e9e8e7930c82b0bfba13be7e2537be769ac55 https://ftp.postgresql.org/pub/source/v17.12/postgresql-17.12.tar.bz2
 postgresql-18 18.7 441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2
 postgresql-19 19.0 a89fd70efbad6a08c7dbed8d4872e3af30170d9e5ca9dc7906523be95b4e692d https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.bz2
-pgvector 0.8.7 cac0b10c360f05b2d521200105ba3697e773d4cd3731f5a915a7e37ebe0bea85 https://github.com/pgvector/pgvector/archive/refs/tags/v0.8.7.tar.gz
+pgvector 1.0.0 4c51677b5620bce4544f06b34e354805ce05662be58927ae6119ce54c4d15952 https://github.com/pgvector/pgvector/archive/refs/tags/v1.0.0.tar.gz
 postgis 3.7.0 832bbf50f2b6f57fab053bc9676b3bfe641e5bf966cdcb28c7926f8d4b3c5e04 https://download.osgeo.org/postgis/source/postgis-3.7.0.tar.gz
 pgrouting 4.0.3 1cbf127cc3d73a7244ccc6ce1c47afb464e14628495ae3da1f9326f957351317 https://github.com/pgRouting/pgrouting/releases/download/v4.0.3/pgrouting-4.0.3.tar.gz
 geos 3.15.1 8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571 https://download.osgeo.org/geos/geos-3.15.1.tar.bz2
