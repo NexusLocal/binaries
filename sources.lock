@@ -50,7 +50,7 @@ pecl-memcached-php86 0b52d3657140 464238bc82b70dde84b8ae40bf4bb466281b976e545fd6
 composer 2.11.3 04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec https://getcomposer.org/download/2.11.3/composer.phar
 wp-cli 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
 wordpress 7.1.5 cd44160a3fcce179fe170331132fcfc05e84e2f9284e2aad38df2aea6edaeab1 https://downloads.wordpress.org/release/wordpress-7.1.5.zip
-sqlite-database-integration 3.1.3 f6ce35e8419d0b9326221a907627d905e25c2a5ba2afc86492811f14c851efe0 https://downloads.wordpress.org/plugin/sqlite-database-integration.3.1.3.zip
+sqlite-database-integration 3.2.0 e2878e7b130cdd607fdd7b5f39991383c8d8452944202f3c20aa9d2860a2377c https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.0.zip
 openldap 2.6.16 8d8452bc3f56aa7a392c62dd377733f83d1314eed6c52fe44028439a3bb4df18 https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz
 httpd 2.4.71 2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62 https://archive.apache.org/dist/httpd/httpd-2.4.71.tar.bz2
 apr 1.7.6 49030d92d2575da735791b496dc322f3ce5cff9494779ba8cc28c7f46c5deb32 https://archive.apache.org/dist/apr/apr-1.7.6.tar.bz2
