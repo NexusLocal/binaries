@@ -47,7 +47,7 @@ pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 892c82d3ae3c e0fd6f2dc9dbe6c1605b46e192c2162d9eb3f53852bc7248b462c9013a910df8 https://github.com/Imagick/imagick/archive/892c82d3ae3cbdc88d7949e0bab089f64313ed86.tar.gz
 pecl-memcached-php86 0b52d3657140 464238bc82b70dde84b8ae40bf4bb466281b976e545fd67b8ab2af83bd0b1448 https://github.com/php-memcached-dev/php-memcached/archive/0b52d3657140750fa0eddd20cdbfc6edc8fbdadd.tar.gz
-composer 2.11.3 04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec https://getcomposer.org/download/2.11.3/composer.phar
+composer 2.11.4 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de https://getcomposer.org/download/2.11.4/composer.phar
 wp-cli 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
 wordpress 7.2 1c2cc8b25bf47aedc0bf5efcdd3188280cadab326ef40f2f90f84940517889a7 https://downloads.wordpress.org/release/wordpress-7.2.zip
 sqlite-database-integration 3.2.0 e2878e7b130cdd607fdd7b5f39991383c8d8452944202f3c20aa9d2860a2377c https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.0.zip
