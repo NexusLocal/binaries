@@ -45,7 +45,7 @@ pecl-pcov-php86 3795c08561d6 29e9a0ef0e717305c98aac05b1530dba2c3f05caf7ecdd3f9db
 pecl-redis-php86 6.4.0RC3 c5d77fdc847ace8168e5aa6167257d0c5fd0e4eda12c27477733f1548fd98b92 https://pecl.php.net/get/redis-6.4.0RC3.tgz
 pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077299e3f0afb370 https://github.com/krakjoe/apcu/archive/5f76aa6322da038885e4eeb2b59f9708a4266206.tar.gz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
-pecl-imagick-php86 892c82d3ae3c e0fd6f2dc9dbe6c1605b46e192c2162d9eb3f53852bc7248b462c9013a910df8 https://github.com/Imagick/imagick/archive/892c82d3ae3cbdc88d7949e0bab089f64313ed86.tar.gz
+pecl-imagick-php86 6e058f221ce6 1adf8e5e305e4a4224320323790407d8a64ad7274472dc97189641876b920a3e https://github.com/Imagick/imagick/archive/6e058f221ce6e51173608b99da6e47e45b621934.tar.gz
 pecl-memcached-php86 0b52d3657140 464238bc82b70dde84b8ae40bf4bb466281b976e545fd67b8ab2af83bd0b1448 https://github.com/php-memcached-dev/php-memcached/archive/0b52d3657140750fa0eddd20cdbfc6edc8fbdadd.tar.gz
 composer 2.11.4 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de https://getcomposer.org/download/2.11.4/composer.phar
 wp-cli 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
@@ -59,8 +59,8 @@ nghttp2 1.71.0 c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116 
 redis-7.2 7.2.17 07c679c013fd82513299733bddf91999bbbc830351ec9ea985a533b09a595d76 https://download.redis.io/releases/redis-7.2.17.tar.gz
 redis-8.2 8.2.13 34b9e449ed87a2ff452ad703a52823248a2b5d14c4652d401d99a71e5f42dacf https://download.redis.io/releases/redis-8.2.13.tar.gz
 redis-8 8.12.2 4e8d8d5d9922eff2357a1c091bf1dc88438c3cded5dd1a826b38d0a8dd667c00 https://download.redis.io/releases/redis-8.12.2.tar.gz
-mailpit 1.34.1 78d38a3a625d52133cc1542fda6f2936eae9e27b21996b89ca777a85d906144e https://github.com/axllent/mailpit/releases/download/v1.34.1/mailpit-darwin-arm64.tar.gz
-mailpit-source 1.34.1 216eeda7878a1f1a68036c443b7f8b6448315e7bdf538677e8197f5e416d6ae4 https://github.com/axllent/mailpit/archive/refs/tags/v1.34.1.tar.gz
+mailpit 1.35.0 fe06e41ba3d4d91687377236a05c3d11adc2736c7576d52fb0debcc9dedc1b76 https://github.com/axllent/mailpit/releases/download/v1.35.0/mailpit-darwin-arm64.tar.gz
+mailpit-source 1.35.0 879003b95c7f8b4835bab8ca0e04235f07a5d586001a1886daac6bbd0a10615b https://github.com/axllent/mailpit/archive/refs/tags/v1.35.0.tar.gz
 cloudflared 2026.12.0 898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60 https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-darwin-arm64.tgz
 cloudflared-source 2026.12.0 9fc06845ea8ca992ecdfb08874253a38020bb978693b4446822f8f004d19547f https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.0.tar.gz
 mongodb-tools 100.20.1 2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip
