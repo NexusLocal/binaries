@@ -3,7 +3,7 @@ ninja 1.13.2 c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b ht
 go 1.27.5 fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0 https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz
 pkgconf 3.0.11 d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4 https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz
 openssl 3.5.10 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03 https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
-pcre2 10.49 53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384 https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2
+pcre2 10.50 7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2
 zlib 1.4 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584 https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
 brotli 1.2.1 98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz
 ngx_brotli 53e0fb55f250 27a4352dae4ba4922f9f013f3f0d02359aceeef2701872efa42849c3ba05457a https://github.com/google/ngx_brotli/archive/53e0fb55f250f48fe80c0ddbf6c0f7103cdbaae1.tar.gz
