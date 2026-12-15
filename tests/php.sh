@@ -141,6 +141,83 @@ foreach (["png", "jpeg", "webp"] as $format) {
 echo "  ImageMagick ", Imagick::getVersion()["versionString"], "\n";
 '
 
+echo "==> imagick draws text and reads an animated WebP, a 12-bit JPEG and an OpenRaster file"
+"$php" -n -d "extension_dir=$extensions" -d extension=imagick -r '
+$red = static function (string $format): Imagick {
+    $image = new Imagick();
+    $image->newImage(16, 16, "red");
+    $image->setImageFormat($format);
+
+    return $image;
+};
+$fail = static function (string $message): never {
+    fwrite(STDERR, "error: $message\n");
+    exit(1);
+};
+
+$draw = new ImagickDraw();
+$draw->setFont("/System/Library/Fonts/Supplemental/Arial.ttf");
+$draw->setFontSize(20);
+$text = new Imagick();
+$text->newImage(120, 40, "white");
+$width = $text->queryFontMetrics($draw, "Hello")["textWidth"];
+$text->annotateImage($draw, 5, 28, 0, "Hello");
+if ($width <= 0) {
+    $fail("imagick gave no width for a text with a font file");
+}
+if ($text->getImageColors() < 2) {
+    $fail("imagick drew no text with a font file");
+}
+
+$frames = new Imagick();
+foreach (["red", "blue"] as $color) {
+    $frames->newImage(16, 16, $color);
+    $frames->setImageFormat("webp");
+    $frames->setImageDelay(10);
+}
+$animation = new Imagick();
+$animation->readImageBlob($frames->getImagesBlob());
+if ($animation->getNumberImages() !== 2) {
+    $fail("imagick read {$animation->getNumberImages()} frames of an animated WebP with 2 frames");
+}
+
+$deep = $red("jpeg");
+$deep->setImageDepth(12);
+$deep->setOption("jpeg:high-bit-depth", "true");
+$jpeg = new Imagick();
+$jpeg->readImageBlob($deep->getImageBlob());
+if ($jpeg->getImageDepth() !== 12) {
+    $fail("imagick read a 12-bit JPEG with {$jpeg->getImageDepth()} bits");
+}
+
+$zip = new ZipArchive();
+$zip->open($argv[1], ZipArchive::CREATE | ZipArchive::OVERWRITE);
+$zip->addFromString("mimetype", "image/openraster");
+$zip->addFromString("mergedimage.png", $red("png")->getImageBlob());
+$zip->close();
+$raster = new Imagick("ora:{$argv[1]}");
+if ($raster->getImageWidth() !== 16) {
+    $fail("imagick read an OpenRaster file with the width {$raster->getImageWidth()}");
+}
+echo "  text width $width\n";
+' -- "$base/red.ora"
+
+echo "==> each function that a shared extension needs is in the package or in macOS"
+/usr/bin/clang -o "$base/resolves" "$(dirname "$0")/resolves.c"
+{ nm -gU "$php"; nm -gU "$root"/lib/*.dylib "$extensions"/*.so; } 2> /dev/null \
+    | awk 'NF == 3 && $2 ~ /^[A-Z]$/ { print $3 }' | LC_ALL=C sort -u > "$base/provided.txt"
+system_libraries=()
+while IFS= read -r library; do
+    system_libraries+=("$library")
+done < <(for file in "$php" "$extensions"/*.so; do otool -L "$file" | tail -n +2 | awk '{print $1}'; done \
+    | grep -E "^(/usr/lib|/System/Library)/" | LC_ALL=C sort -u)
+for file in "$extensions"/*.so; do
+    needed="$(nm -u "$file" | awk '{print $1}' | LC_ALL=C sort -u | LC_ALL=C comm -23 - "$base/provided.txt")"
+    missing="$("$base/resolves" "${system_libraries[@]}" <<< "$needed" | tr '\n' ' ')"
+    [ -z "$missing" ] || { echo "error: $(basename "$file") needs functions that nothing has: $missing" >&2; exit 1; }
+done
+echo "  checked $(ls "$extensions"/*.so | wc -l | tr -d ' ') extensions against ${#system_libraries[@]} libraries of macOS"
+
 echo "==> mailparse reads the parts of a mail"
 "$php" -n -d "extension_dir=$extensions" -d extension=mailparse -r '
 $mail = mailparse_msg_create();

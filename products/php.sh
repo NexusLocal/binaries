@@ -12,7 +12,8 @@ PHP_EXTENSIONS="igbinary redis xdebug pcov apcu yaml imagick mailparse memcached
 # Revision 2 added mailparse. Revision 3 added the license of each program in the package.
 # Revision 4 added the licenses of the libraries in the source of PHP. Revision 5 adds gmp and
 # memcached. Revision 6 adds mongodb. Revision 7 gives Imagick from git its version number.
-PHP_REVISION=7
+# Revision 8 puts the libraries of ImageMagick into the Imagick extension of PHP 8.5 and older.
+PHP_REVISION=8
 
 # The license files of the programs in the package besides PHP and igbinary. Each line gives the
 # name in licenses/, the source in sources.lock and the file in that source. The extensions,
@@ -272,7 +273,14 @@ build_extension() {
             build_pecl_extension "$package" "$source_name" --with-yaml="$STAGE_DIR"
             ;;
         imagick)
-            PKG_CONFIG="pkg-config --static" build_pecl_extension "$package" "$source_name" --with-imagick="$STAGE_DIR"
+            # The configure script of Imagick asks MagickWand-config for the libraries. That names
+            # only the two libraries of ImageMagick. The libtool of PHP 8.5 and older then leaves
+            # FreeType, libpng, libjpeg, libwebp and libzip out of the extension. The extension
+            # takes their functions from the php binary, which has only the functions that GD
+            # uses. A call of a function that is not there stops PHP. So the link line names each
+            # static library.
+            PKG_CONFIG="pkg-config --static" LDFLAGS="$LDFLAGS $(pkg-config --static --libs MagickWand)" \
+                build_pecl_extension "$package" "$source_name" --with-imagick="$STAGE_DIR"
             ;;
         memcached)
             # libmemcached is C++. Its pkg-config file does not name the C++ library.
