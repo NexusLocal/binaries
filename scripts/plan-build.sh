@@ -123,7 +123,7 @@ while read -r name; do
 
     case "$name" in
         node-* | mongodb-[0-9]* | composer) say "$name changed. The manifest gets it without a package." ;;
-        wp-cli | wordpress | sqlite-database-integration) add_products "php" "$name" ;;
+        wp-cli-* | wordpress | sqlite-database-integration) add_products "php" "$name" ;;
         go) add_products "mailpit cloudflared" "$name" ;;
         m4 | autoconf) add_products "php" "$name" ;;
         # A new source of its own for one PHP version, such as pecl-xdebug-php86. No published

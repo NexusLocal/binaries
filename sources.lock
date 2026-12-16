@@ -48,7 +48,8 @@ pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fba
 pecl-imagick-php86 6e058f221ce6 1adf8e5e305e4a4224320323790407d8a64ad7274472dc97189641876b920a3e https://github.com/Imagick/imagick/archive/6e058f221ce6e51173608b99da6e47e45b621934.tar.gz
 pecl-memcached-php86 550df71426b4 28eddb75e62b18500e5e73bc10c95394651bccf096bf6f782eb4c9f22c3aa930 https://github.com/php-memcached-dev/php-memcached/archive/550df71426b4a34698ecaddbedeeb912178845e3.tar.gz
 composer 2.11.4 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de https://getcomposer.org/download/2.11.4/composer.phar
-wp-cli 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
+wp-cli-2 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
+wp-cli-3 3.0.1 9fa301a5a49818abc77f5a0c70656978487cefc53150c1abc3ac2562d733a161 https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar
 wordpress 7.2 1c2cc8b25bf47aedc0bf5efcdd3188280cadab326ef40f2f90f84940517889a7 https://downloads.wordpress.org/release/wordpress-7.2.zip
 sqlite-database-integration 3.2.1 931fb6767b8296e69eb6e681725f4b194cc7faabb9b0976150553d14277bf798 https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.1.zip
 openldap 2.6.16 8d8452bc3f56aa7a392c62dd377733f83d1314eed6c52fe44028439a3bb4df18 https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz

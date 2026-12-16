@@ -229,7 +229,7 @@ update_source() {
     # with the year. Its one line 1 takes each release.
     # A PECL source that moves to or from a commit has no major version to compare.
     case "$name" in
-        mailpit | composer | wp-cli | redis-8 | pecl-*)
+        mailpit | composer | wp-cli-* | redis-8 | pecl-*)
             if is_commit_version "$current" || is_commit_version "$newest"; then
                 :
             elif [ "${newest%%.*}" != "${current%%.*}" ]; then

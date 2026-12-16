@@ -235,7 +235,8 @@ add_upstream_entry node-22 node 22 tar.xz
 add_upstream_entry node-24 node 24 tar.xz
 add_upstream_entry node-26 node 26 tar.xz
 add_upstream_entry composer composer 2 phar
-add_upstream_entry wp-cli wp-cli 2 phar
+add_upstream_entry wp-cli-2 wp-cli 2 phar
+add_upstream_entry wp-cli-3 wp-cli 3 phar
 
 # NexusLocal does not give out the MongoDB server, because its license is the SSPL. Nexus downloads
 # it from MongoDB. The file is a .tgz. The format stays tar.xz, because an older Nexus cannot read a

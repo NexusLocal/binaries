@@ -128,7 +128,7 @@ for line in 7.0 8.0 9.0; do report "mongodb-$line" "$(awk -v line="$line." 'inde
 report composer "$(read_url --max-time 30 https://getcomposer.org/versions | jq -r '.stable[0].version')"
 report mailpit "$(github_latest axllent/mailpit)"
 report cloudflared "$(github_latest cloudflare/cloudflared "")"
-report wp-cli "$(github_latest wp-cli/wp-cli)"
+for line in 2 3; do report "wp-cli-$line" "$(github_line_tag wp-cli/wp-cli "v$line.")"; done
 report wordpress "$(read_url --max-time 30 https://api.wordpress.org/core/version-check/1.7/ | jq -r '.offers[0].version')"
 report sqlite-database-integration "$(read_url --max-time 30 https://api.wordpress.org/plugins/info/1.0/sqlite-database-integration.json | jq -r .version)"
 
