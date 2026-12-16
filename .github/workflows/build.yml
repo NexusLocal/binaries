@@ -68,6 +68,10 @@ jobs:
           echo "packages=$(jq -c . "$RUNNER_TEMP/packages.json")" >> "$GITHUB_OUTPUT"
           echo "php=$(jq -c '[.[] | select(.product == "php") | .version]' "$RUNNER_TEMP/packages.json")" >> "$GITHUB_OUTPUT"
 
+  # The runners with the label xcode-27 take about 5 jobs at the same time. The CI of the Nexus app
+  # uses them too. GitHub cancels a job that waits too long for a runner. A run with many packages
+  # then lost jobs, for example after an update of OpenSSL. So a run starts at most 4 jobs at the
+  # same time. The other jobs wait in the run.
   build:
     needs: plan
     if: ${{ needs.plan.outputs.packages != '[]' }}
@@ -78,6 +82,7 @@ jobs:
       attestations: write
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.packages) }}
     name: build (${{ matrix.name }})
@@ -122,6 +127,7 @@ jobs:
     runs-on: xcode-27
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         php: ${{ fromJSON(needs.plan.outputs.php) }}
     name: wp-cli (php-${{ matrix.php }})
