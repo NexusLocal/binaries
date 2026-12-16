@@ -46,7 +46,7 @@ pecl-redis-php86 6.4.0RC3 c5d77fdc847ace8168e5aa6167257d0c5fd0e4eda12c27477733f1
 pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077299e3f0afb370 https://github.com/krakjoe/apcu/archive/5f76aa6322da038885e4eeb2b59f9708a4266206.tar.gz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 6e058f221ce6 1adf8e5e305e4a4224320323790407d8a64ad7274472dc97189641876b920a3e https://github.com/Imagick/imagick/archive/6e058f221ce6e51173608b99da6e47e45b621934.tar.gz
-pecl-memcached-php86 0b52d3657140 464238bc82b70dde84b8ae40bf4bb466281b976e545fd67b8ab2af83bd0b1448 https://github.com/php-memcached-dev/php-memcached/archive/0b52d3657140750fa0eddd20cdbfc6edc8fbdadd.tar.gz
+pecl-memcached-php86 550df71426b4 28eddb75e62b18500e5e73bc10c95394651bccf096bf6f782eb4c9f22c3aa930 https://github.com/php-memcached-dev/php-memcached/archive/550df71426b4a34698ecaddbedeeb912178845e3.tar.gz
 composer 2.11.4 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de https://getcomposer.org/download/2.11.4/composer.phar
 wp-cli 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
 wordpress 7.2 1c2cc8b25bf47aedc0bf5efcdd3188280cadab326ef40f2f90f84940517889a7 https://downloads.wordpress.org/release/wordpress-7.2.zip
@@ -85,7 +85,7 @@ pgvector 1.0.0 4c51677b5620bce4544f06b34e354805ce05662be58927ae6119ce54c4d15952 
 postgis 3.7.0 832bbf50f2b6f57fab053bc9676b3bfe641e5bf966cdcb28c7926f8d4b3c5e04 https://download.osgeo.org/postgis/source/postgis-3.7.0.tar.gz
 pgrouting 4.0.3 1cbf127cc3d73a7244ccc6ce1c47afb464e14628495ae3da1f9326f957351317 https://github.com/pgRouting/pgrouting/releases/download/v4.0.3/pgrouting-4.0.3.tar.gz
 geos 3.15.1 8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571 https://download.osgeo.org/geos/geos-3.15.1.tar.bz2
-proj 9.9.0 791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3 https://github.com/OSGeo/PROJ/releases/download/9.9.0/proj-9.9.0.tar.gz
+proj 9.9.1 26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6 https://github.com/OSGeo/PROJ/releases/download/9.9.1/proj-9.9.1.tar.gz
 json-c 0.19-20260627 f17a6d7d265cf840dfd8f0f46a606d98c6b5b26dc7cfe27275d1546a213086c8 https://github.com/json-c/json-c/archive/refs/tags/json-c-0.19-20260627.tar.gz
 protobuf-c 1.5.2 e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d24 https://github.com/protobuf-c/protobuf-c/releases/download/v1.5.2/protobuf-c-1.5.2.tar.gz
 protobuf 21.12 4eab9b524aa5913c6fffb20b2a8abf5ef7f95a80bc0701f3a6dbb4c607f73460 https://github.com/protocolbuffers/protobuf/releases/download/v21.12/protobuf-cpp-3.21.12.tar.gz
