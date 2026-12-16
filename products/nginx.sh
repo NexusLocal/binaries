@@ -1,8 +1,8 @@
 NGINX_SOURCES="nginx openssl pcre2 zlib brotli ngx_brotli headers-more geoip2 libmaxminddb njs"
 
 # Revision 2 adds the NOTICE file of libmaxminddb and the license of sljit, the JIT compiler in
-# PCRE2.
-NGINX_REVISION=2
+# PCRE2. Revision 3 lets the nginx binary export the functions of PCRE2 again.
+NGINX_REVISION=3
 
 build_libmaxminddb() {
     local dir
@@ -58,6 +58,10 @@ build_product() {
     ngx_brotli="$(prepare_ngx_brotli)"
     build_libmaxminddb
 
+    # The njs module takes the functions of PCRE2 from the nginx binary. From PCRE2 10.50 on, a
+    # static PCRE2 hides its functions. The nginx binary then does not export them, and nginx
+    # cannot load the njs module. -fvisibility=default comes after the flags of PCRE2 itself.
+    # So it keeps the functions visible.
     log "Configuring nginx $version"
     (
         cd "$nginx"
@@ -79,6 +83,7 @@ build_product() {
             --with-threads \
             --with-pcre="$pcre2" \
             --with-pcre-jit \
+            --with-pcre-opt="-O2 -fvisibility=default" \
             --with-zlib="$zlib" \
             --with-openssl="$openssl" \
             --with-openssl-opt="no-shared no-tests no-docs --openssldir=/private/etc/ssl" \
