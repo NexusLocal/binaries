@@ -26,11 +26,11 @@ gettext 1.0 71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7 htt
 libyaml 0.2.7 0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13 https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz
 gmp 6.3.0 a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898 https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz
 libmemcached 1.2.0 c42a29e9898ae2827b83d81e9a58ae9fa2889d9e72da79886920ba2d7e67df08 https://github.com/awesomized/libmemcached/archive/refs/tags/1.2.0.tar.gz
-php-8.6 8.6.0 5f84beaa3d763aee1e4feed99bf54ec692c383b322e25626807b589238c3a087 https://www.php.net/distributions/php-8.6.0.tar.xz
-php-8.5 8.5.13 607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f https://www.php.net/distributions/php-8.5.13.tar.xz
-php-8.4 8.4.28 0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72 https://www.php.net/distributions/php-8.4.28.tar.xz
-php-8.3 8.3.37 0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb https://www.php.net/distributions/php-8.3.37.tar.xz
-php-8.2 8.2.36 df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa https://www.php.net/distributions/php-8.2.36.tar.xz
+php-8.6 8.6.1 0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd https://www.php.net/distributions/php-8.6.1.tar.xz
+php-8.5 8.5.14 1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e https://www.php.net/distributions/php-8.5.14.tar.xz
+php-8.4 8.4.29 f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47 https://www.php.net/distributions/php-8.4.29.tar.xz
+php-8.3 8.3.38 c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415 https://www.php.net/distributions/php-8.3.38.tar.xz
+php-8.2 8.2.37 aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263 https://www.php.net/distributions/php-8.2.37.tar.xz
 pecl-xdebug 3.5.3 f073de91bea046106abf4d6071c963ea71e58571df6ce58948ceca89d121cb2d https://pecl.php.net/get/xdebug-3.5.3.tgz
 pecl-pcov 1.0.12 23255c8c9335a9636ccb743f5302436a97a582a0bbde9869485be911bbc15da8 https://pecl.php.net/get/pcov-1.0.12.tgz
 pecl-redis 6.3.0 0d5141f634bd1db6c1ddcda053d25ecf2c4fc1c395430d534fd3f8d51dd7f0b5 https://pecl.php.net/get/redis-6.3.0.tgz
