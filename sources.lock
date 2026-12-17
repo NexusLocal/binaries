@@ -19,7 +19,7 @@ oniguruma 6.9.10 2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc0
 libsodium 1.0.22 adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349 https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz
 libzip 1.12.1 c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913 https://github.com/nih-at/libzip/releases/download/v1.12.1/libzip-1.12.1.tar.xz
 libpng 1.6.59 d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389 https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz
-libjpeg-turbo 3.2.1 c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1.tar.gz
+libjpeg-turbo 3.2.2 6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz
 libwebp 1.6.0 e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564 https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz
 freetype 2.15.0 93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5 https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz
 gettext 1.0 71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7 https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.xz
@@ -46,7 +46,7 @@ pecl-redis-php86 6.4.0RC3 c5d77fdc847ace8168e5aa6167257d0c5fd0e4eda12c27477733f1
 pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077299e3f0afb370 https://github.com/krakjoe/apcu/archive/5f76aa6322da038885e4eeb2b59f9708a4266206.tar.gz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 6e058f221ce6 1adf8e5e305e4a4224320323790407d8a64ad7274472dc97189641876b920a3e https://github.com/Imagick/imagick/archive/6e058f221ce6e51173608b99da6e47e45b621934.tar.gz
-pecl-memcached-php86 550df71426b4 28eddb75e62b18500e5e73bc10c95394651bccf096bf6f782eb4c9f22c3aa930 https://github.com/php-memcached-dev/php-memcached/archive/550df71426b4a34698ecaddbedeeb912178845e3.tar.gz
+pecl-memcached-php86 f9c47538335d 0dae0ab8d8ccd3219b1cdbef42b6059c4779a2cbf9f4672a840037695155b699 https://github.com/php-memcached-dev/php-memcached/archive/f9c47538335df2040a0c2fc2a838ca65e59084fa.tar.gz
 composer 2.11.4 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de https://getcomposer.org/download/2.11.4/composer.phar
 wp-cli-2 2.12.0 ce34ddd838f7351d6759068d09793f26755463b4a4610a5a5c0a97b68220d85c https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
 wp-cli-3 3.0.1 9fa301a5a49818abc77f5a0c70656978487cefc53150c1abc3ac2562d733a161 https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar
@@ -62,8 +62,8 @@ redis-8.2 8.2.13 34b9e449ed87a2ff452ad703a52823248a2b5d14c4652d401d99a71e5f42dac
 redis-8 8.12.2 4e8d8d5d9922eff2357a1c091bf1dc88438c3cded5dd1a826b38d0a8dd667c00 https://download.redis.io/releases/redis-8.12.2.tar.gz
 mailpit 1.35.1 b4a10f859ceaef30f19aa320571a4ea0c885d127e67dcede2bb4da66dd15443a https://github.com/axllent/mailpit/releases/download/v1.35.1/mailpit-darwin-arm64.tar.gz
 mailpit-source 1.35.1 f1670393c2d205772e4d80c2ded4e9b01815096e9c619dacae9709a772871ef0 https://github.com/axllent/mailpit/archive/refs/tags/v1.35.1.tar.gz
-cloudflared 2026.12.1 9d632cca1a44988dc173a7de348589e5b0bdb67d37903f0474dfb0d62215aebb https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-darwin-arm64.tgz
-cloudflared-source 2026.12.1 dfe0d9e3d3f7bdd497109f6238db745246f11ddd07366fb780438d79fd62ae1e https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.1.tar.gz
+cloudflared 2026.12.2 9a01239dc2fbdb1af4b7ea7230db612069ae2e6a2ca4466ee70e18b04b7156e3 https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-darwin-arm64.tgz
+cloudflared-source 2026.12.2 e3d378cd68010c3f911b9ca33b3b3ea434de21ad5b0863ed5ceecaa311247a4a https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.2.tar.gz
 mongodb-tools 100.20.1 2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip
 mysql-8.0 8.0.46 6ca4a361a45f5019fbf6d500997986b4aaf6f0e30ff9c41179d1e8ecd635f3db https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-8.0.46-macos15-arm64.tar.gz
 mysql-8.4 8.4.13 f324f8950e24d4147470bbc6a6ef0b90ef93b91d3fc74154b3d2ba085b44912a https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13-macos15-arm64.tar.gz
@@ -93,7 +93,7 @@ protobuf 21.12 4eab9b524aa5913c6fffb20b2a8abf5ef7f95a80bc0701f3a6dbb4c607f73460 
 boost 1.92.0 ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411 https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz
 node-22 22.24.0 f9ae3f7a1f6b2824904a30a5c9bb0b9cd9ef0d8fbc1f1c9545adaa5bc8f071b8 https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.xz
 node-24 24.24.0 b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960 https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.xz
-node-26 26.15.0 301ba5407ac685098145d542eebcba79937595064d4b65a57a94321821c2cf1f https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.xz
+node-26 26.15.1 6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20 https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.xz
 mongodb-7.0 7.0.50 1f1b71e1d8b288de8d854ca38f7a176d1d024dfb1fffe2015e11857232599097 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-7.0.50.tgz
 mongodb-8.0 8.0.40 fce61aed3543cbd0cf1578130742b2df21d384bc7ceae3a310f2109c716bf015 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.40.tgz
 mongodb-9.0 9.0.9 7d56e21e2f1bc5557baac54baeb77ee43886f4201dff68a7f202178b67145a7c https://fastdl.mongodb.org/osx/mongodb-macos-arm64-9.0.9.tgz
