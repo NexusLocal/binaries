@@ -60,7 +60,15 @@ jobs:
                 fileChanges: {additions: [{path: "sources.lock", contents: $sources}, {path: "support.lock", contents: $support}]}
               }}
             }' > "$RUNNER_TEMP/commit.json"
-          gh api graphql --input "$RUNNER_TEMP/commit.json" --jq '.data.createCommitOnBranch.commit.url'
+          oid="$(gh api graphql --input "$RUNNER_TEMP/commit.json" --jq '.data.createCommitOnBranch.commit.oid')"
+          echo "https://github.com/$GITHUB_REPOSITORY/commit/$oid"
+          # A run of a workflow takes the commit that main names at its start. Right after the
+          # commit, main can still name the commit before it. The Build of that older commit then
+          # publishes nothing (2026-12-17). So the run starts only when main names the new commit.
+          for attempt in $(seq 1 30); do
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$oid" ] && break
+            sleep 2
+          done
           if [ "$sources_changed" = "yes" ]; then
             gh workflow run build.yml --ref main
           else
