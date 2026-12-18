@@ -1,4 +1,4 @@
-cmake 4.5.1 e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz
+cmake 4.5.2 55d0cc30ab949dfa074a84cce5b90b45554ed035e032cd6470bc8dae09e86778 https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-macos-universal.tar.gz
 ninja 1.13.2 c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip
 go 1.27.5 fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0 https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz
 pkgconf 3.0.11 d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4 https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz
@@ -43,7 +43,7 @@ pecl-mongodb 2.6.0 9b7bf8089d09014c4a4b25151424f7304a28e4f90975da54d8d1f63cd2653
 pecl-xdebug-php86 61a5212380bb 8631c07be81319b21ddf1c345d4ffe6340f32566544b63b5b7617f76cc4b760f https://github.com/xdebug/xdebug/archive/61a5212380bbd6f4f173ac4b869ba43fc8f5168f.tar.gz
 pecl-pcov-php86 3795c08561d6 29e9a0ef0e717305c98aac05b1530dba2c3f05caf7ecdd3f9db50faf51ef1073 https://github.com/krakjoe/pcov/archive/3795c08561d69ca7f55f693492de59a65a6a182d.tar.gz
 pecl-redis-php86 6.4.0RC3 c5d77fdc847ace8168e5aa6167257d0c5fd0e4eda12c27477733f1548fd98b92 https://pecl.php.net/get/redis-6.4.0RC3.tgz
-pecl-apcu-php86 5f76aa6322da e822ea0fc52a9b68b7e0a84b3c984ce00ed9c7db6cbd54fc077299e3f0afb370 https://github.com/krakjoe/apcu/archive/5f76aa6322da038885e4eeb2b59f9708a4266206.tar.gz
+pecl-apcu-php86 7a5eacf15435 4d1b34151db787ed11ae71b469fe981a9fe0b47c9f91e895cf5912f4e0fe973b https://github.com/krakjoe/apcu/archive/7a5eacf15435cf1d4b10cb7bc6a32ff9b350390c.tar.gz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 6e058f221ce6 1adf8e5e305e4a4224320323790407d8a64ad7274472dc97189641876b920a3e https://github.com/Imagick/imagick/archive/6e058f221ce6e51173608b99da6e47e45b621934.tar.gz
 pecl-memcached-php86 f9c47538335d 0dae0ab8d8ccd3219b1cdbef42b6059c4779a2cbf9f4672a840037695155b699 https://github.com/php-memcached-dev/php-memcached/archive/f9c47538335df2040a0c2fc2a838ca65e59084fa.tar.gz
