@@ -55,7 +55,7 @@ signature_url() {
         https://nginx.org/download/* | https://storage.googleapis.com/downloads.webmproject.org/* | https://www.openldap.org/software/download/* | https://cdn.mysql.com/*)
             echo "$1.asc"
             ;;
-        https://ftp.gnu.org/gnu/* | https://download.savannah.gnu.org/releases/*)
+        https://ftp.gnu.org/gnu/* | https://download.savannah.gnu.org/releases/* | https://download.sourceforge.net/freetype/*)
             echo "$1.sig"
             ;;
     esac
