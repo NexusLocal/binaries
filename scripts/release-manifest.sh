@@ -12,6 +12,10 @@
 #   scripts/release-manifest.sh draft <file>        adds the file as a draft that waits for its
 #                                                   signature, and opens or updates the issue
 #
+# A draft with the same content as the newest manifest gets no release. Only its time is new. A
+# Build whose jobs GitHub cancelled without a runner gave such a draft (2026-12-21), and the owner
+# signed a manifest without a change.
+#
 # The exit code of download is 3 when no release has a manifest.
 #
 # Needs gh.
@@ -35,6 +39,22 @@ newest_manifest_tag() {
             | ([.[] | select(.isDraft)] | sort_by(.tagName) | last)
               // ([.[] | select(.isDraft | not)] | sort_by(.publishedAt) | last)
             | .tagName // empty'
+}
+
+# The field generated holds the time of the manifest, so it is left out of the comparison.
+same_as_newest_manifest() {
+    local newest
+    newest="$(mktemp -d)"
+
+    if ! try_twice gh release download "$(newest_manifest_tag)" --repo "$repo" --pattern manifest.json --dir "$newest" --clobber > /dev/null 2>&1; then
+        rm -rf "$newest"
+        return 1
+    fi
+
+    jq -e --slurpfile newest "$newest/manifest.json" 'del(.generated) == ($newest[0] | del(.generated))' "$1" > /dev/null
+    local status=$?
+    rm -rf "$newest"
+    return "$status"
 }
 
 # The owner gets an email for each manifest that waits for its signature.
@@ -63,6 +83,10 @@ draft)
     if [ "$(basename "$path")" != "manifest.json" ]; then
         echo "error: the file must have the name manifest.json, because Nexus downloads that name" >&2
         exit 1
+    fi
+    if same_as_newest_manifest "$path"; then
+        echo "==> the manifest has the same packages and support data as $(newest_manifest_tag). No draft is added."
+        exit 0
     fi
     now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     tag="manifest-$(date -u +%Y%m%d-%H%M%S)"
