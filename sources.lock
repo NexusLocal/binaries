@@ -16,7 +16,7 @@ m4 1.4.21 f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66 https
 autoconf 2.73 9fd672b1c8425fac2fa67fa0477b990987268b90ff36d5f016dae57be0d6b52e https://ftp.gnu.org/gnu/autoconf/autoconf-2.73.tar.xz
 icu 79.1 06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99 https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz
 oniguruma 6.9.10 2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05 https://github.com/kkos/oniguruma/releases/download/v6.9.10/onig-6.9.10.tar.gz
-libsodium 1.0.23 7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4https://github.com/jedisct1/libsodium/releases/download/1.0.23-RELEASE/libsodium-1.0.23.tar.gz
+libsodium 1.0.23 7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4 https://github.com/jedisct1/libsodium/releases/download/1.0.23-RELEASE/libsodium-1.0.23.tar.gz
 libzip 1.12.1 c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913 https://github.com/nih-at/libzip/releases/download/v1.12.1/libzip-1.12.1.tar.xz
 libpng 1.6.59 d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389 https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz
 libjpeg-turbo 3.2.2 6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz
