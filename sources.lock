@@ -42,7 +42,7 @@ pecl-memcached 3.4.0 c163434eb0da97c8f45c7ad41d979d381f8b81c49402b1b90b063987fb3
 pecl-mongodb 2.6.0 9b7bf8089d09014c4a4b25151424f7304a28e4f90975da54d8d1f63cd2653d29 https://pecl.php.net/get/mongodb-2.6.0.tgz
 pecl-xdebug-php86 61a5212380bb 8631c07be81319b21ddf1c345d4ffe6340f32566544b63b5b7617f76cc4b760f https://github.com/xdebug/xdebug/archive/61a5212380bbd6f4f173ac4b869ba43fc8f5168f.tar.gz
 pecl-pcov-php86 3795c08561d6 29e9a0ef0e717305c98aac05b1530dba2c3f05caf7ecdd3f9db50faf51ef1073 https://github.com/krakjoe/pcov/archive/3795c08561d69ca7f55f693492de59a65a6a182d.tar.gz
-pecl-redis-php86 6.4.0RC3 c5d77fdc847ace8168e5aa6167257d0c5fd0e4eda12c27477733f1548fd98b92 https://pecl.php.net/get/redis-6.4.0RC3.tgz
+pecl-redis-php86 6.4.0 d57629a0f312a0b5e6ff7c8b68c57774c743904682ee0e7ac13a2f050cd1a97a https://pecl.php.net/get/redis-6.4.0.tgz
 pecl-yaml-php86 a77fb491dd46 d7fa9fa9cd2d77c65280fcfcb03bcabbcc867ec967937f47fbad419bec46b0b0 https://github.com/php/pecl-file_formats-yaml/archive/a77fb491dd4614290db8e56e87bd3b03b3e8fd01.tar.gz
 pecl-imagick-php86 6e058f221ce6 1adf8e5e305e4a4224320323790407d8a64ad7274472dc97189641876b920a3e https://github.com/Imagick/imagick/archive/6e058f221ce6e51173608b99da6e47e45b621934.tar.gz
 pecl-memcached-php86 f9c47538335d 0dae0ab8d8ccd3219b1cdbef42b6059c4779a2cbf9f4672a840037695155b699 https://github.com/php-memcached-dev/php-memcached/archive/f9c47538335df2040a0c2fc2a838ca65e59084fa.tar.gz
