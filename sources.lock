@@ -34,7 +34,7 @@ php-8.2 8.2.37 aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263 
 pecl-xdebug 3.5.3 f073de91bea046106abf4d6071c963ea71e58571df6ce58948ceca89d121cb2d https://pecl.php.net/get/xdebug-3.5.3.tgz
 pecl-pcov 1.0.12 23255c8c9335a9636ccb743f5302436a97a582a0bbde9869485be911bbc15da8 https://pecl.php.net/get/pcov-1.0.12.tgz
 pecl-redis 6.3.0 0d5141f634bd1db6c1ddcda053d25ecf2c4fc1c395430d534fd3f8d51dd7f0b5 https://pecl.php.net/get/redis-6.3.0.tgz
-pecl-igbinary 938c05d3eb95 b7d0b2f7062f3d06d227a687c9b271df84657e306cf6e444458751c489f422e6 https://github.com/igbinary/igbinary/archive/938c05d3eb953663b20f4bcc7ca5b4cafb249b52.tar.gz
+pecl-igbinary 37e35736ac9d cfd320bb4c5e007e3b68bab1c86fd82d16758e19fec161bf4acb74f44d3251b7 https://github.com/igbinary/igbinary/archive/37e35736ac9deb303142b8eda957911a9336769a.tar.gz
 pecl-apcu 5.2.0 3ee4330c8405c30f2befa8af0824d634cd8a08abf0393f999a56d2e44069281b https://pecl.php.net/get/apcu-5.2.0.tgz
 pecl-yaml 2.3.0 bc8404807a3a4dc896b310af21a7f8063aa238424ff77f27eb6ffa88b5874b8a https://pecl.php.net/get/yaml-2.3.0.tgz
 pecl-mailparse 3.2.3 abd4264cea71c6c3cf317f30415760e7648542d440087528105c53c41c09679b https://pecl.php.net/get/mailparse-3.2.3.tgz
