@@ -243,6 +243,50 @@ echo "  GMP ", GMP_VERSION, "\n";
 '
 otool -L "$extensions/gmp.so" | grep "@rpath/libgmp" > /dev/null || { echo "error: gmp.so does not use the shared library of GMP" >&2; exit 1; }
 
+# Without the static library, the link of the extension takes the tidy of macOS from 2006, or leaves
+# the names of its functions open.
+echo "==> tidy repairs HTML with its own version of the library"
+"$php" -n -d "extension_dir=$extensions" -d extension=tidy -r '
+$html = tidy_repair_string("<p>Caf\u{e9} \u{1F600}<b>bold", ["output-html" => true, "show-body-only" => true, "wrap" => 0], "utf8");
+$release = tidy_get_release();
+
+if (trim($html) !== "<p>Caf\u{e9} \u{1F600}<b>bold</b></p>" || ! str_starts_with($release, "2021")) {
+    fwrite(STDERR, "error: tidy of $release gave $html\n");
+    exit(1);
+}
+echo "  tidy of $release\n";
+'
+undefined="$(nm -u "$extensions/tidy.so")"
+! echo "$undefined" | grep -E "^_tidy" || { echo "error: tidy.so needs a library from outside" >&2; exit 1; }
+! otool -L "$extensions/tidy.so" | grep "libtidy" || { echo "error: tidy.so links the tidy of macOS" >&2; exit 1; }
+
+# ODBCSYSINI names an empty folder. So the test gives the same result on a Mac with the driver.
+echo "==> sqlsrv and pdo_sqlsrv ask for the driver of Microsoft when it is missing"
+mkdir -p "$base/odbc"
+ODBCSYSINI="$base/odbc" "$php" -n -d "extension_dir=$extensions" -d extension=sqlsrv -d extension=pdo_sqlsrv -r '
+$link = sqlsrv_connect("127.0.0.1,1", ["Database" => "shop", "UID" => "sa", "PWD" => "secret", "LoginTimeout" => 1]);
+$messages = ["sqlsrv" => $link === false ? sqlsrv_errors()[0]["message"] : "a connection"];
+
+try {
+    new PDO("sqlsrv:Server=127.0.0.1,1;Database=shop;LoginTimeout=1", "sa", "secret");
+    $messages["pdo_sqlsrv"] = "a connection";
+} catch (PDOException $exception) {
+    $messages["pdo_sqlsrv"] = $exception->getMessage();
+}
+
+foreach ($messages as $name => $message) {
+    if (! str_contains($message, "requires the Microsoft ODBC Driver")) {
+        fwrite(STDERR, "error: $name gave: $message\n");
+        exit(1);
+    }
+}
+echo "  sqlsrv ", phpversion("sqlsrv"), ", pdo_sqlsrv ", phpversion("pdo_sqlsrv"), "\n";
+'
+for name in sqlsrv pdo_sqlsrv; do
+    otool -L "$extensions/$name.so" | grep "@rpath/libodbc\." > /dev/null || { echo "error: $name.so does not use the shared library of unixODBC" >&2; exit 1; }
+done
+strings "$root/lib/libodbc.2.dylib" | grep "^/opt/homebrew/etc" > /dev/null || { echo "error: unixODBC does not read the drivers of Homebrew" >&2; exit 1; }
+
 echo "==> igbinary stores a nested value and reads it back"
 "$php" -n -d "extension_dir=$extensions" -d extension=igbinary -r '
 $value = ["name" => "shop", "items" => [1, 2.5, true, null, ["deep" => str_repeat("x", 300)]], "when" => new DateTimeImmutable("2026-11-26 10:00:00")];
@@ -385,7 +429,8 @@ linked="$(otool -L "$extensions/mongodb.so")"
 licenses="php openssl icu libintl oniguruma libsodium libzip libpng libjpeg-turbo libwebp freetype
 libyaml openldap libpq imagemagick igbinary redis xdebug pcov apcu yaml imagick mailparse gmp gmp-gpl
 libmemcached libmemcached-md5 memcached fastlz memcached-g-fmt zend-asm tsrm php-fpm libbcmath timelib libmagic
-libmbfl libavifinfo pcre2 libgd xxhash dynasm mongodb mongodb-third-party mongodb-source-notices jsonsl"
+libmbfl libavifinfo pcre2 libgd xxhash dynasm mongodb mongodb-third-party mongodb-source-notices jsonsl
+unixodbc unixodbc-libltdl tidy-html5 msphpsql"
 # From PHP 8.6 on, the LICENSE of PHP also covers the Zend Engine. So it has no zend license.
 case "$(basename "$root")" in
     php-8.2.*|php-8.3.*) licenses="$licenses zend" ;;

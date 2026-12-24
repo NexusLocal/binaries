@@ -6,14 +6,15 @@ PHP_PREFIX=/var/empty/nexus/php
 # There is no libargon2. libsodium and libargon2 both export blake2b_init, blake2b_update and
 # blake2b_final, so in a static link argon2 called the libsodium versions with a smaller struct
 # and overflowed its stack. ext/sodium provides PASSWORD_ARGON2I and PASSWORD_ARGON2ID itself.
-PHP_LIBRARIES="openssl icu oniguruma libsodium libzip libpng libjpeg-turbo libwebp freetype gettext libyaml gmp libmemcached openldap postgresql-18 imagemagick"
+PHP_LIBRARIES="openssl icu oniguruma libsodium libzip libpng libjpeg-turbo libwebp freetype gettext libyaml gmp libmemcached openldap postgresql-18 imagemagick unixodbc tidy-html5"
 PHP_EXTENSIONS="igbinary redis xdebug pcov apcu yaml imagick mailparse memcached mongodb"
 
 # Revision 2 added mailparse. Revision 3 added the license of each program in the package.
 # Revision 4 added the licenses of the libraries in the source of PHP. Revision 5 adds gmp and
 # memcached. Revision 6 adds mongodb. Revision 7 gives Imagick from git its version number.
 # Revision 8 puts the libraries of ImageMagick into the Imagick extension of PHP 8.5 and older.
-PHP_REVISION=8
+# Revision 9 adds sqlsrv, pdo_sqlsrv and tidy.
+PHP_REVISION=9
 
 # The license files of the programs in the package besides PHP and igbinary. Each line gives the
 # name in licenses/, the source in sources.lock and the file in that source. The extensions,
@@ -21,7 +22,8 @@ PHP_REVISION=8
 # licenses go with it. FreeType offers two licenses. The package uses the FreeType License (FTL).
 # The BDF and PCF drivers of FreeType have their own license in their README. The text of the
 # LGPL 3 of GMP adds to the text of the GPL 3. FastLZ is in the source of memcached. The LICENSE of
-# mongodb is also that of libbson, libmongoc and kms-message in its source.
+# mongodb is also that of libbson, libmongoc and kms-message in its source. unixODBC contains libltdl,
+# which has the LGPL with an exception of its own. msphpsql is the source of sqlsrv and pdo_sqlsrv.
 PHP_LICENSES="
 openssl openssl LICENSE.txt
 icu icu LICENSE
@@ -46,6 +48,10 @@ openldap-copyright openldap COPYRIGHT
 libpq postgresql-18 COPYRIGHT
 imagemagick imagemagick LICENSE
 imagemagick-notice imagemagick NOTICE
+unixodbc unixodbc COPYING
+unixodbc-libltdl unixodbc libltdl/COPYING.LIB
+tidy-html5 tidy-html5 README/LICENSE.md
+msphpsql msphpsql LICENSE
 redis pecl-redis LICENSE
 xdebug pecl-xdebug LICENSE
 pcov pecl-pcov LICENSE
@@ -82,6 +88,14 @@ php_source_dir() {
     echo "$WORK_DIR/$source_name-$(source_version "$source_name")"
 }
 
+# The source of sqlsrv and pdo_sqlsrv. Version 5.14 refuses PHP 8.2 and 8.3.
+msphpsql_source() {
+    case "$1" in
+        8.2|8.3) echo "msphpsql-5.13" ;;
+        *) echo "msphpsql" ;;
+    esac
+}
+
 add_php_licenses() {
     local package="$1" src="$2" minor="$3" name source_name file dir
 
@@ -89,6 +103,7 @@ add_php_licenses() {
 
     while read -r name source_name file; do
         [ -n "$name" ] || continue
+        [ "$source_name" != "msphpsql" ] || source_name="$(msphpsql_source "$minor")"
 
         case "$source_name" in
             pecl-*) dir="$(php_source_dir "$minor" "${source_name#pecl-}")" ;;
@@ -206,6 +221,8 @@ build_php_dependencies() {
     build_openldap
     build_libpq
     build_imagemagick
+    build_unixodbc
+    build_tidy
 }
 
 make_script_relocatable() {
@@ -252,6 +269,13 @@ build_pecl_extension() {
 
     dir="$(unpack "$source_name")"
     set_pecl_version "$dir"
+    compile_extension "$package" "$dir" "$@"
+}
+
+compile_extension() {
+    local package="$1" dir="$2"
+    shift 2
+
     (
         cd "$dir"
         run_logged phpize.log "$package/bin/phpize"
@@ -259,6 +283,22 @@ build_pecl_extension() {
         run_logged make.log make -j"$JOBS"
         run_logged install.log make install
     )
+}
+
+# packagize.sh is a script of the source. It copies the shared files into the folder of each of the
+# two extensions.
+build_sqlserver_extensions() {
+    local package="$1" source_name dir name
+    source_name="$(msphpsql_source "$2")"
+
+    log "Building the extensions sqlsrv and pdo_sqlsrv $(source_version "$source_name")"
+
+    dir="$(unpack "$source_name")"
+    (cd "$dir/source" && run_logged packagize.log /bin/bash ./packagize.sh)
+
+    for name in sqlsrv pdo_sqlsrv; do
+        compile_extension "$package" "$dir/source/$name"
+    done
 }
 
 build_extension() {
@@ -368,6 +408,7 @@ build_product() {
             --enable-soap \
             --enable-sockets \
             --with-sodium \
+            --with-tidy="shared,$STAGE_DIR" \
             --with-xsl \
             --with-zip \
             --with-zlib \
@@ -385,7 +426,7 @@ build_product() {
     rm -rf "$package/php/man" "$package/etc"
     mkdir -p "$package/share" "$package/lib"
     cp "$src/php.ini-development" "$src/php.ini-production" "$package/share/"
-    for library in icuuc icui18n icuio icudata intl gmp; do
+    for library in icuuc icui18n icuio icudata intl gmp odbc odbcinst; do
         cp -a "$STAGE_DIR/lib/lib$library".*dylib "$STAGE_DIR/lib/lib$library.dylib" "$package/lib/"
     done
 
@@ -404,9 +445,10 @@ build_product() {
     for name in $PHP_EXTENSIONS; do
         build_extension "$package" "$minor" "$name"
     done
+    build_sqlserver_extensions "$package" "$minor"
 
     add_php_licenses "$package" "$src" "$minor"
-    write_source_file "$package" "$source_name" $PHP_LIBRARIES \
+    write_source_file "$package" "$source_name" $PHP_LIBRARIES "$(msphpsql_source "$minor")" \
         $(for name in $PHP_EXTENSIONS; do php_source "$minor" "$name"; done)
 
     PACKAGE_REVISION="$PHP_REVISION" archive_package php "$version" "$(php_license "$minor")"

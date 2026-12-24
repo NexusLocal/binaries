@@ -146,6 +146,8 @@ report libjpeg-turbo "$(github_latest libjpeg-turbo/libjpeg-turbo "")"
 report oniguruma "$(github_latest kkos/oniguruma)"
 report libyaml "$(github_latest yaml/libyaml "")"
 report libmemcached "$(github_latest awesomized/libmemcached "")"
+report unixodbc "$(github_latest lurcher/unixODBC)"
+report tidy-html5 "$(github_latest htacg/tidy-html5 "")"
 report imagemagick "$(github_latest ImageMagick/ImageMagick "")"
 # These sources stay in their version line. scripts/check-lines.sh reports a new line. A new major
 # version of ICU also changes the sort order of the PostgreSQL databases of the users.
@@ -164,6 +166,9 @@ report protobuf-c "$(github_line_tag protobuf-c/protobuf-c "v$(pinned_line proto
 report apr "$(listed_latest https://archive.apache.org/dist/apr/ apr "$(pinned_line apr 2)")"
 report apr-util "$(listed_latest https://archive.apache.org/dist/apr/ apr-util "$(pinned_line apr-util 2)")"
 report headers-more "$(github_line_tag openresty/headers-more-nginx-module "v$(pinned_line headers-more 1).")"
+# A new line of msphpsql can drop a PHP version, as 5.14 dropped PHP 8.2 and 8.3.
+report msphpsql "$(github_line_tag microsoft/msphpsql "v$(pinned_line msphpsql 2).")"
+report msphpsql-5.13 "$(github_line_tag microsoft/msphpsql v5.13.)"
 report mongodb-tools "$(mongodb_tools_latest "$(pinned_line mongodb-tools 1)")"
 report_commit ngx_brotli google/ngx_brotli
 report pkgconf "$(listed_latest https://distfiles.ariadne.space/pkgconf/ pkgconf "$(pinned_line pkgconf 1)")"

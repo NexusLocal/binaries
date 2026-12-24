@@ -94,6 +94,7 @@ A package with a source archive of its own (MySQL, Mailpit and cloudflared) gets
 fmt gets the version that the newest MariaDB releases name in `cmake/libfmt.cmake`, in the same
 update as MariaDB. ICU, libpng, OpenLDAP, APR and some other libraries stay in their version line of
 `sources.lock`, for example OpenLDAP 2.6. The MongoDB Database Tools stay in their line 100 too.
+msphpsql, the source of sqlsrv and pdo_sqlsrv, stays in its lines 5.13 and 5.14.
 ngx_brotli has no releases. So it gets the newest commit.
 
 A PECL extension on a stable release follows its stable releases. An extension without a release
@@ -175,13 +176,14 @@ The owner gets an issue, and so an email, in four cases:
   sockets, sodium, sqlite3, tokenizer, xml, xmlreader, xmlwriter, xsl, zip and zlib.
 - **Shared, turned on in php.ini:** apcu, gmp, igbinary, imagick, mailparse, memcached (with
   igbinary, without SASL), mongodb (with OpenSSL and zlib, without client-side encryption), pcov,
-  pgsql, pdo_pgsql, redis (with igbinary), xdebug, yaml, and opcache for 8.2 to 8.4. From 8.5 on
-  opcache is always built in. pgsql and pdo_pgsql contain a static libpq 18 with its own OpenSSL. imagick
-  contains a static ImageMagick 7 with PNG, JPEG, WebP and FreeType, built with zero configuration.
-  memcached contains a static libmemcached. mongodb contains libmongoc from its own source.
+  pgsql, pdo_pgsql, redis (with igbinary), sqlsrv, pdo_sqlsrv, tidy, xdebug, yaml, and opcache for
+  8.2 to 8.4. From 8.5 on opcache is always built in. pgsql and pdo_pgsql contain a static libpq 18
+  with its own OpenSSL. imagick contains a static ImageMagick 7 with PNG, JPEG, WebP and FreeType, built with zero configuration.
+  memcached contains a static libmemcached. mongodb contains libmongoc from its own source. tidy
+  contains a static tidy-html5.
 - **From macOS:** libxml2, libxslt, curl, sqlite, libedit, iconv, zlib and bzip2.
-- **In the package:** OpenSSL 3.5, ICU, libintl and GMP (shared), and oniguruma, libsodium, libzip,
-  libpng, libjpeg-turbo, libwebp, FreeType, libyaml and the OpenLDAP client (static).
+- **In the package:** OpenSSL 3.5, ICU, libintl, GMP and unixODBC (shared), and oniguruma, libsodium,
+  libzip, libpng, libjpeg-turbo, libwebp, FreeType, libyaml and the OpenLDAP client (static).
 - **Paths:** the compiled-in prefix is `/var/empty/nexus/php`, a folder that only root can
   create. So a PHP that runs without `-c` cannot load a php.ini that another user put there.
   `php-config` and `phpize` find the package folder from their own location.
@@ -194,6 +196,12 @@ Known choices:
 - **No libargon2:** libsodium and libargon2 both export `blake2b_init`, `blake2b_update` and
   `blake2b_final`. In a static link that made Argon2 overflow its stack. ext/sodium provides
   `PASSWORD_ARGON2I` and `PASSWORD_ARGON2ID` itself.
+- **The driver for SQL Server:** sqlsrv and pdo_sqlsrv need the ODBC driver of Microsoft. It has its
+  own license, so it is not in the package. The user installs it with Homebrew:
+  `brew install microsoft/mssql-release/msodbcsql18`. The unixODBC of the package reads the list of
+  drivers of Homebrew in `/opt/homebrew/etc`.
+- **Two versions of msphpsql:** version 5.14 refuses PHP 8.2 and 8.3. So they get sqlsrv and
+  pdo_sqlsrv 5.13.
 - **Extensions from git or a test release:** igbinary for all PHP versions, and for PHP 8.6 also
   Xdebug, Redis, pcov, APCu, YAML, Imagick and memcached. Their releases do not support PHP 8.6
   yet. Each one moves to a release by itself, see [Automatic updates](#automatic-updates).

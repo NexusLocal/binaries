@@ -26,6 +26,10 @@ gettext 1.0 71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7 htt
 libyaml 0.2.7 0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13 https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz
 gmp 6.3.0 a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898 https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz
 libmemcached 1.2.0 c42a29e9898ae2827b83d81e9a58ae9fa2889d9e72da79886920ba2d7e67df08 https://github.com/awesomized/libmemcached/archive/refs/tags/1.2.0.tar.gz
+unixodbc 2.3.14 4e2814de3e01fc30b0b9f75e83bb5aba91ab0384ee951286504bb70205524771 https://github.com/lurcher/unixODBC/releases/download/v2.3.14/unixODBC-2.3.14.tar.gz
+tidy-html5 5.8.0 59c86d5b2e452f63c5cdb29c866a12a4c55b1741d7025cf2f3ce0cde99b0660e https://github.com/htacg/tidy-html5/archive/refs/tags/5.8.0.tar.gz
+msphpsql 5.14.0 5318ae02b9394fd431987981056c58a5fc08f95395d5c95cf386e449be6c3eb7 https://github.com/microsoft/msphpsql/archive/refs/tags/v5.14.0.tar.gz
+msphpsql-5.13 5.13.3 0fa6db7c7df8927ddb816c6184d129026338cfa6fe2721f9db41d91290be2cdc https://github.com/microsoft/msphpsql/archive/refs/tags/v5.13.3.tar.gz
 php-8.6 8.6.1 0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd https://www.php.net/distributions/php-8.6.1.tar.xz
 php-8.5 8.5.14 1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e https://www.php.net/distributions/php-8.5.14.tar.xz
 php-8.4 8.4.29 f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47 https://www.php.net/distributions/php-8.4.29.tar.xz

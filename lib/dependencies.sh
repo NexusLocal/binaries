@@ -248,6 +248,35 @@ build_gmp() {
     mark_built gmp
 }
 
+# unixODBC has the LGPL license. So it stays two shared libraries that a user can replace. The ODBC
+# driver of Microsoft comes from Homebrew, which writes its name and path to
+# /opt/homebrew/etc/odbcinst.ini. So the libraries read that folder. "make install" also makes files
+# in that folder. With DESTDIR they go to the build folder and not to the Homebrew of this Mac.
+build_unixodbc() {
+    dependency_built unixodbc && return 0
+    log "Building unixODBC $(source_version unixodbc) (shared)"
+
+    local dir
+    dir="$(unpack unixodbc)"
+    (
+        cd "$dir"
+        run_logged configure.log ./configure --prefix="$STAGE_DIR" --libdir="$STAGE_DIR/lib" \
+            --sysconfdir=/opt/homebrew/etc --enable-shared --disable-static --with-included-ltdl \
+            --disable-drivers --disable-driver-config --disable-readline --disable-editline
+        run_logged make.log make -j"$JOBS"
+        run_logged install.log make install DESTDIR="$dir/nexus-install"
+        cp -R "$dir/nexus-install$STAGE_DIR/." "$STAGE_DIR/"
+    )
+    mark_built unixodbc
+}
+
+# The CMake file of tidy asks for a CMake older than 3.5, and CMake 4 refuses that without the
+# policy version.
+build_tidy() {
+    build_cmake_dependency tidy-html5 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+        -DBUILD_SHARED_LIB=OFF -DSUPPORT_CONSOLE_APP=OFF
+}
+
 # GEOS has the LGPL license. So it stays a shared library that a user can replace.
 build_geos() {
     build_shared_cmake_dependency geos -DBUILD_TESTING=OFF -DBUILD_GEOSOP=OFF -DGEOS_BUILD_DEVELOPER=OFF
