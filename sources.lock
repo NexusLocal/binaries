@@ -99,5 +99,5 @@ node-26 26.15.1 6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20
 mongodb-7.0 7.0.50 1f1b71e1d8b288de8d854ca38f7a176d1d024dfb1fffe2015e11857232599097 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-7.0.50.tgz
 mongodb-8.0 8.0.40 fce61aed3543cbd0cf1578130742b2df21d384bc7ceae3a310f2109c716bf015 https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.40.tgz
 mongodb-9.0 9.0.9 7d56e21e2f1bc5557baac54baeb77ee43886f4201dff68a7f202178b67145a7c https://fastdl.mongodb.org/osx/mongodb-macos-arm64-9.0.9.tgz
-imagemagick 7.1.2-38 87b7fa4c3190143d77acf1ecf0006f2ac8b492bccbab018f7189ed0cc82e1605 https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-38.tar.gz
+imagemagick 7.1.2-39 963130f248a8282fc5caa3cb65b1dada8cd6092229b08976839a24c9ee5a5f74 https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-39.tar.gz
 pecl-imagick 3.8.1 3a3587c0a524c17d0dad9673a160b90cd776e836838474e173b549ed864352ee https://pecl.php.net/get/imagick-3.8.1.tgz
