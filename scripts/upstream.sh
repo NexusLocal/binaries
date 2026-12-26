@@ -78,6 +78,12 @@ pecl_release() {
     read_url --max-time 30 "https://pecl.php.net/rest/r/$1/$2.txt"
 }
 
+# The newest stable release of an extension in one version line, for example swoole 6.3.
+pecl_line_release() {
+    read_url --max-time 30 "https://pecl.php.net/rest/r/$1/allreleases.xml" |
+        sed -nE 's:.*<r><v>([0-9.]+)</v><s>stable</s>.*:\1:p' | awk -v line="$2." 'index($0, line) == 1' | sort -V | tail -1
+}
+
 # The GitHub project of each PECL extension. A source that follows git reads its commits and tags
 # there.
 pecl_repository() {
@@ -92,6 +98,7 @@ pecl_repository() {
         mailparse) echo php/pecl-mail-mailparse ;;
         memcached) echo php-memcached-dev/php-memcached ;;
         mongodb) echo mongodb/mongo-php-driver ;;
+        swoole) echo swoole/swoole-src ;;
     esac
 }
 

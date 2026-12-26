@@ -8,11 +8,12 @@
 COMPILED_PREFIX=/var/empty/nexus/postgresql
 
 # Revision 2 added pgvector and the licenses of the code of other authors. Revision 3 adds PostGIS
-# and pgRouting. PostgreSQL 14 has no extensions. So it stays on revision 2.
+# and pgRouting. Revision 4 adds pgRouting 4.1. PostgreSQL 14 has no extensions. So it stays on
+# revision 2.
 postgresql_revision() {
     case "$1" in
         14) echo 2 ;;
-        *) echo 3 ;;
+        *) echo 4 ;;
     esac
 }
 
@@ -129,18 +130,37 @@ build_postgis() {
     )
 }
 
-# Only the headers of Boost. From PostgreSQL 16 on, a module of PostgreSQL has the suffix .dylib.
-# Earlier it has .so.
+# Each pgr_ function in a database names the library of its version, such as libpgrouting-4.0. Nexus
+# installs a package update by itself. So the package keeps the library of 4.0, and an existing
+# database works until its user runs ALTER EXTENSION pgrouting UPDATE. 4.1 has update scripts for each
+# older version. So those of 4.0 go away.
 build_pgrouting() {
-    local pg_config="$1" line="$2" src suffix=".so"
+    local pg_config="$1" line="$2" scripts
+
+    build_pgrouting_version pgrouting-4.0 "$pg_config" "$line"
+    build_pgrouting_version pgrouting "$pg_config" "$line"
+
+    scripts="$("$pg_config" --sharedir)/extension"
+    rm -f "$scripts"/pgrouting--*--"$(source_version pgrouting-4.0)".sql
+    [ -f "$scripts/pgrouting--$(source_version pgrouting-4.0)--$(source_version pgrouting).sql" ] \
+        || fail "pgRouting $(source_version pgrouting) has no update script for $(source_version pgrouting-4.0)"
+}
+
+# Only the headers of Boost. From PostgreSQL 16 on, a module of PostgreSQL has the suffix .dylib.
+# Earlier it has .so. The CMake file of pgRouting 4.1 finds Boost only when it is installed. So the
+# build gives the values that it would find.
+build_pgrouting_version() {
+    local source_name="$1" pg_config="$2" line="$3" src suffix=".so" boost_version major minor patch
 
     [ "$line" -lt 16 ] || suffix=".dylib"
     ensure_cmake
     ensure_ninja
     unpack boost > /dev/null
-    src="$(unpack pgrouting)"
+    src="$(unpack "$source_name")"
+    boost_version="$(source_version boost)"
+    IFS=. read -r major minor patch <<< "$boost_version"
 
-    log "Building pgRouting $(source_version pgrouting)"
+    log "Building pgRouting $(source_version "$source_name")"
     (
         cd "$src"
         run_logged configure.log cmake -S . -B nexus-build -G Ninja \
@@ -149,8 +169,10 @@ build_pgrouting() {
             -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_MIN" \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
             -DCMAKE_SHARED_MODULE_SUFFIX_CXX="$suffix" \
-            -DBOOST_ROOT="$WORK_DIR/boost-$(source_version boost)" \
-            -DBoost_INCLUDE_DIR="$WORK_DIR/boost-$(source_version boost)" \
+            -DBOOST_ROOT="$WORK_DIR/boost-$boost_version" \
+            -DBoost_INCLUDE_DIR="$WORK_DIR/boost-$boost_version" \
+            -DBoost_INCLUDE_DIRS="$WORK_DIR/boost-$boost_version" \
+            -DBoost_MAJOR_VERSION="$major" -DBoost_MINOR_VERSION="$minor" -DBoost_SUBMINOR_VERSION="$patch" \
             -DPOSTGRESQL_PG_CONFIG="$pg_config" \
             -DWITH_DOC=OFF -DWITH_ALL_DOC=OFF
         run_logged build.log cmake --build nexus-build
@@ -244,7 +266,7 @@ build_product() {
         add_license "$package" pgvector "$WORK_DIR/pgvector-$(source_version pgvector)/LICENSE"
         add_postgis_licenses "$package"
         license="PostgreSQL AND GPL-3.0-or-later"
-        write_source_file "$package" "$source_name" openssl icu $extensions $POSTGIS_LIBRARIES boost
+        write_source_file "$package" "$source_name" openssl icu $extensions pgrouting-4.0 $POSTGIS_LIBRARIES boost
     else
         write_source_file "$package" "$source_name" openssl icu
     fi

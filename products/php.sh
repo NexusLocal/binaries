@@ -13,8 +13,8 @@ PHP_EXTENSIONS="igbinary redis xdebug pcov apcu yaml imagick mailparse memcached
 # Revision 4 added the licenses of the libraries in the source of PHP. Revision 5 adds gmp and
 # memcached. Revision 6 adds mongodb. Revision 7 gives Imagick from git its version number.
 # Revision 8 puts the libraries of ImageMagick into the Imagick extension of PHP 8.5 and older.
-# Revision 9 adds sqlsrv, pdo_sqlsrv and tidy.
-PHP_REVISION=9
+# Revision 9 adds sqlsrv, pdo_sqlsrv and tidy. Revision 10 adds swoole.
+PHP_REVISION=10
 
 # The license files of the programs in the package besides PHP and igbinary. Each line gives the
 # name in licenses/, the source in sources.lock and the file in that source. The extensions,
@@ -65,6 +65,14 @@ fastlz pecl-memcached fastlz/LICENSE
 mongodb pecl-mongodb LICENSE
 mongodb-third-party pecl-mongodb THIRD_PARTY_NOTICES
 "
+
+# The PECL extensions of one PHP version. swoole 6.3 refuses PHP 8.6, and swoole 6.4 will support it.
+php_extensions() {
+    case "$1" in
+        8.2|8.3|8.4|8.5) echo "$PHP_EXTENSIONS swoole" ;;
+        *) echo "$PHP_EXTENSIONS" ;;
+    esac
+}
 
 # The source of an extension for one PHP version. A line pecl-<name>-php<version>, for example
 # pecl-xdebug-php86, is for an extension whose releases do not support that PHP version yet. It
@@ -123,6 +131,31 @@ add_php_licenses() {
 
     add_mongodb_notices "$package" "$minor"
     add_php_source_licenses "$package" "$src" "$minor"
+
+    if [[ " $(php_extensions "$minor") " == *" swoole "* ]]; then
+        add_swoole_licenses "$package" "$minor"
+    fi
+}
+
+# swoole has code of PHP, llhttp, nghttp2, nlohmann/json and Boost in its source. The Boost license is
+# not in this source. So that text comes from Boost. The author of the multipart parser is only in a
+# comment.
+add_swoole_licenses() {
+    local package="$1" src
+    src="$(php_source_dir "$2" swoole)"
+
+    add_license "$package" swoole "$src/LICENSE"
+    add_license "$package" swoole-php "$src/thirdparty/php/LICENSE"
+    add_license "$package" swoole-llhttp "$src/thirdparty/llhttp/LICENSE-MIT"
+    add_license "$package" swoole-nghttp2 "$src/thirdparty/nghttp2/COPYING"
+    add_license "$package" swoole-nlohmann "$src/thirdparty/nlohmann/LICENSE.MIT"
+    add_license "$package" swoole-boost "$NEXUS_REPO/licenses/boost.txt"
+
+    (
+        cd "$src"
+        find src include ext-src thirdparty -type f \( -name '*.c' -o -name '*.cc' -o -name '*.h' -o -name '*.hpp' -o -name '*.S' \) |
+            grep -v -E '^thirdparty/(hiredis|pdo_|php8|php/ssh2)|php_swoole_(firebird|odbc|oracle|pgsql|sqlite|ssh2|ftp)'
+    ) | add_source_notices "$package" swoole-source-notices "$src"
 }
 
 # libbson and libmongoc have code of other authors, such as utf8proc and uthash, with its license
@@ -333,6 +366,12 @@ build_extension() {
                 --with-mongodb-ssl=openssl --with-mongodb-zlib=system --with-mongodb-utf8proc=bundled \
                 --with-mongodb-client-side-encryption=no --with-mongodb-sasl=no --with-mongodb-snappy=no --with-mongodb-zstd=no
             ;;
+        swoole)
+            # --enable-swoole-ftp and --with-swoole-ssh2 must stay out. swoole does not load next to the
+            # ftp of PHP with the first one.
+            PKG_CONFIG="pkg-config --static" build_pecl_extension "$package" "$source_name" \
+                --enable-sockets --enable-mysqlnd --enable-swoole-curl --disable-brotli
+            ;;
         *)
             build_pecl_extension "$package" "$source_name"
             ;;
@@ -442,14 +481,14 @@ build_product() {
         *) fail "php-config --extension-dir does not give a folder in the package" ;;
     esac
 
-    for name in $PHP_EXTENSIONS; do
+    for name in $(php_extensions "$minor"); do
         build_extension "$package" "$minor" "$name"
     done
     build_sqlserver_extensions "$package" "$minor"
 
     add_php_licenses "$package" "$src" "$minor"
     write_source_file "$package" "$source_name" $PHP_LIBRARIES "$(msphpsql_source "$minor")" \
-        $(for name in $PHP_EXTENSIONS; do php_source "$minor" "$name"; done)
+        $(for name in $(php_extensions "$minor"); do php_source "$minor" "$name"; done)
 
     PACKAGE_REVISION="$PHP_REVISION" archive_package php "$version" "$(php_license "$minor")"
 }

@@ -426,6 +426,50 @@ undefined="$(nm -u "$extensions/mongodb.so")"
 linked="$(otool -L "$extensions/mongodb.so")"
 ! echo "$linked" | tail -n +2 | grep -E "ssl|crypto|snappy|zstd|sasl" || { echo "error: mongodb.so links a library that the package does not have" >&2; exit 1; }
 
+case "$(basename "$root")" in
+    php-8.2.*|php-8.3.*|php-8.4.*|php-8.5.*)
+        echo "==> swoole answers a request with and without TLS, and calls a server from a coroutine"
+        /usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=localhost \
+            -keyout "$base/swoole.key" -out "$base/swoole.crt" 2> /dev/null
+        "$php" -n -d "extension_dir=$extensions" -d extension=swoole -d swoole.use_shortname=Off -r '
+if (function_exists("defer") || function_exists("go")) {
+    fwrite(STDERR, "error: swoole made its short names\n");
+    exit(1);
+}
+
+$folder = $argv[1];
+$server = new Swoole\Http\Server("127.0.0.1", 0, SWOOLE_PROCESS, SWOOLE_SOCK_TCP);
+$secure = $server->listen("127.0.0.1", 0, SWOOLE_SOCK_TCP | SWOOLE_SSL);
+$secure->set(["open_http_protocol" => true, "ssl_cert_file" => "$folder/swoole.crt", "ssl_key_file" => "$folder/swoole.key"]);
+$server->set(["worker_num" => 1, "log_file" => "$folder/swoole.log", "hook_flags" => SWOOLE_HOOK_ALL]);
+$server->on("request", fn ($request, $response) => $response->end("hello {$request->get["name"]}"));
+$server->on("workerStart", function () use ($server, $secure, $folder) {
+    Swoole\Coroutine::create(function () use ($server, $secure, $folder) {
+        $answers = [];
+        foreach (["http://127.0.0.1:{$server->port}", "https://127.0.0.1:{$secure->port}"] as $url) {
+            $curl = curl_init("$url/?name=shop");
+            curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => 0, CURLOPT_TIMEOUT => 10]);
+            $answers[] = curl_exec($curl) ?: curl_error($curl);
+        }
+        file_put_contents("$folder/swoole.json", json_encode($answers));
+        $server->shutdown();
+    });
+});
+$server->start();
+' -- "$base"
+        answers="$(cat "$base/swoole.json" 2> /dev/null || true)"
+        [ "$answers" = '["hello shop","hello shop"]' ] \
+            || { cat "$base/swoole.log"; echo "error: swoole gave the answers $answers" >&2; exit 1; }
+        undefined="$(nm -u "$extensions/swoole.so")"
+        ! echo "$undefined" | grep -E "_(SSL|EVP|X509|BIO|CRYPTO|ERR|RAND|OPENSSL)_" || { echo "error: swoole.so needs OpenSSL from outside" >&2; exit 1; }
+        linked="$(otool -L "$extensions/swoole.so")"
+        ! echo "$linked" | tail -n +2 | grep -E "ssl|crypto|brotli|zstd|cares|nghttp2" || { echo "error: swoole.so links a library that the package does not have" >&2; exit 1; }
+        ;;
+    *)
+        [ ! -e "$extensions/swoole.so" ] || { echo "error: this PHP version must not have swoole" >&2; exit 1; }
+        ;;
+esac
+
 licenses="php openssl icu libintl oniguruma libsodium libzip libpng libjpeg-turbo libwebp freetype
 libyaml openldap libpq imagemagick igbinary redis xdebug pcov apcu yaml imagick mailparse gmp gmp-gpl
 libmemcached libmemcached-md5 memcached fastlz memcached-g-fmt zend-asm tsrm php-fpm libbcmath timelib libmagic
@@ -438,6 +482,8 @@ case "$(basename "$root")" in
     php-8.5.*) licenses="$licenses zend opcache-jit-ir lexbor lexbor-notice uriparser" ;;
     *) licenses="$licenses opcache-jit-ir lexbor lexbor-notice uriparser" ;;
 esac
+[ ! -e "$extensions/swoole.so" ] \
+    || licenses="$licenses swoole swoole-php swoole-llhttp swoole-nghttp2 swoole-nlohmann swoole-boost swoole-source-notices"
 missing=""
 for name in $licenses; do
     [ -s "$root/licenses/$name.txt" ] || missing="$missing $name"

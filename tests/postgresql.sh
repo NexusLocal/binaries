@@ -92,6 +92,31 @@ test_spatial() {
         || { echo "error: the topology does not work in $database" >&2; exit 1; }
 }
 
+# A database from before pgRouting 4.1 names the library of 4.0 in each function. It must work after an
+# update of the package, and also after the update of the extension.
+test_older_pgrouting() {
+    local route="select string_agg(node::text, ',' order by seq) from pgr_dijkstra('select id, source, target, cost from roads', 1, 4)" version old new
+
+    old="$(awk '$1 == "pgrouting-4.0" { print $2 }' "$root/SOURCE")"
+    new="$(awk '$1 == "pgrouting" { print $2 }' "$root/SOURCE")"
+    "${psql[@]}" -c "create database nexus_older"
+    "${psql[@]}" -d nexus_older -c "create extension postgis; create extension pgrouting version '$old';
+    create table roads (id int, source int, target int, cost float);
+    insert into roads values (1, 1, 2, 1), (2, 2, 4, 1), (3, 1, 3, 1), (4, 3, 4, 5);" > /dev/null
+
+    for version in "$old" "$new"; do
+        [ "$version" = "$old" ] || "${psql[@]}" -d nexus_older -c "alter extension pgrouting update" > /dev/null
+        [ "$("${psql[@]}" -At -d nexus_older -c "select pgr_version()")" = "$version" ] \
+            || { echo "error: the database does not have pgRouting $version" >&2; exit 1; }
+        [ "$("${psql[@]}" -At -d nexus_older -c "$route")" = "1,2,4" ] \
+            || { echo "error: pgRouting $version did not find the shortest route" >&2; exit 1; }
+    done
+
+    [ "$("${psql[@]}" -At -d nexus_older -c "select boost from pgr_full_version()")" != ".." ] \
+        || { echo "error: pgRouting does not know its version of Boost" >&2; exit 1; }
+    echo "==> a database with pgRouting $old works before and after its update to $new"
+}
+
 # The programs of PostGIS must run from a folder with a space in its path.
 test_spatial_programs() {
     "$root/bin/pgsql2shp" -f "$base/towns.shp" -h 127.0.0.1 -p "$port" -u postgres nexus_test towns > "$base/pgsql2shp.log" 2>&1 \
@@ -112,6 +137,7 @@ if [ -n "$extensions" ]; then
     insert into roads values (1, 1, 2, 1), (2, 2, 4, 1), (3, 1, 3, 1), (4, 3, 4, 5);" > /dev/null
     test_spatial nexus_test
     test_spatial_programs
+    test_older_pgrouting
     echo "==> $("${psql[@]}" -At -d nexus_test -c "select 'PostGIS ' || postgis_lib_version() || ' and pgRouting ' || pgr_version()") work"
 
     "${psql[@]}" -d nexus_test -c "create extension vector;

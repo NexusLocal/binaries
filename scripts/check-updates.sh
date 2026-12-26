@@ -54,10 +54,16 @@ endoflife_latest() {
 }
 
 # A PECL source on a stable release follows the stable releases. A source on a test release or on a
-# commit follows the rule of follow_next in scripts/upstream.sh.
+# commit follows the rule of follow_next in scripts/upstream.sh. swoole stays in its version line,
+# because each new line drops a PHP version. scripts/check-lines.sh reports a new line.
 report_pecl() {
     local name="$1" current next
     current="$(pinned "$name")"
+
+    if [ "$name" = "pecl-swoole" ]; then
+        report "$name" "$(pecl_line_release swoole "$(pinned_line "$name" 2)")"
+        return
+    fi
 
     if ! is_commit_version "$current" && ! is_test_release "$current"; then
         report "$name" "$(pecl_release "$(pecl_name "$name")" stable)"
@@ -158,6 +164,8 @@ report freetype "$(listed_latest https://download.savannah.gnu.org/releases/free
 report gettext "$(listed_latest https://ftp.gnu.org/gnu/gettext/ gettext "$(pinned_line gettext 1)")"
 report openldap "$(listed_latest https://www.openldap.org/software/download/OpenLDAP/openldap-release/ openldap "$(pinned_line openldap 2)")"
 report postgis "$(listed_latest https://download.osgeo.org/postgis/source/ postgis "$(pinned_line postgis 2)")"
+# pgrouting-4.0 has no report. pgRouting 4.1 can only update a database with a 4.0 that is older than
+# itself, and the package has that library only for such a database.
 report pgrouting "$(github_line_tag pgRouting/pgrouting "v$(pinned_line pgrouting 2).")"
 report geos "$(listed_latest https://download.osgeo.org/geos/ geos "$(pinned_line geos 1)")"
 report proj "$(github_line_tag OSGeo/PROJ "$(pinned_line proj 1)." "")"

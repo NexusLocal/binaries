@@ -94,7 +94,9 @@ A package with a source archive of its own (MySQL, Mailpit and cloudflared) gets
 fmt gets the version that the newest MariaDB releases name in `cmake/libfmt.cmake`, in the same
 update as MariaDB. ICU, libpng, OpenLDAP, APR and some other libraries stay in their version line of
 `sources.lock`, for example OpenLDAP 2.6. The MongoDB Database Tools stay in their line 100 too.
-msphpsql, the source of sqlsrv and pdo_sqlsrv, stays in its lines 5.13 and 5.14.
+msphpsql, the source of sqlsrv and pdo_sqlsrv, stays in its lines 5.13 and 5.14. swoole stays in its
+line 6.3, because swoole 6.4 drops PHP 8.2. The older pgRouting in the PostgreSQL packages,
+`pgrouting-4.0`, never changes.
 ngx_brotli has no releases. So it gets the newest commit.
 
 A PECL extension on a stable release follows its stable releases. An extension without a release
@@ -166,7 +168,7 @@ The owner gets an issue, and so an email, in four cases:
 | MongoDB Database Tools | 100 | The official macOS arm64 binaries mongodump and mongorestore of MongoDB, repackaged as tar.xz with their Apache-2.0 license and `THIRD-PARTY-NOTICES`. The build signs them again with an ad hoc signature. Nexus uses them to make a backup of a MongoDB database and to restore it. The MongoDB server is not a package. See [Releases and the manifest](#releases-and-the-manifest). |
 | MySQL | 8.0, 8.4, 9.7 | The official Oracle builds for macOS on Apple silicon, repackaged: without the debug server, the test and MyISAM tools, the static libraries and the headers. Each release also carries the matching source archive. |
 | MariaDB | 10.11, 11.4, 11.8, 12.3 | Compiled, because MariaDB publishes no macOS builds. Without ColumnStore, RocksDB, Mroonga, Spider, CONNECT, OQGraph, S3, Galera and the compression providers. The package keeps the server and the client tools, with links under the mysql* names. Run `scripts/mariadb-install-db` from the package folder with `--basedir=.`, because the script breaks on a space in the path. |
-| PostgreSQL | 14, 15, 16, 17, 18, 19 | With ICU, libxml2, uuid and all contrib modules (pgcrypto, uuid-ossp, citext, hstore, pg_stat_statements and more). From 15 on also with pgvector, PostGIS 3.7 (with topology and vector tiles, without raster) and pgRouting 4.0. OpenSSL, ICU, GEOS, PROJ and GMP are shared libraries in the package. libpq refuses a static OpenSSL. GEOS and GMP have the LGPL license. From 15 on the license of the package is PostgreSQL and GPL-3.0-or-later. |
+| PostgreSQL | 14, 15, 16, 17, 18, 19 | With ICU, libxml2, uuid and all contrib modules (pgcrypto, uuid-ossp, citext, hstore, pg_stat_statements and more). From 15 on also with pgvector, PostGIS 3.7 (with topology and vector tiles, without raster) and pgRouting 4.1. The library of pgRouting 4.0 stays in the package, so an existing database works until `ALTER EXTENSION pgrouting UPDATE`. OpenSSL, ICU, GEOS, PROJ and GMP are shared libraries in the package. libpq refuses a static OpenSSL. GEOS and GMP have the LGPL license. From 15 on the license of the package is PostgreSQL and GPL-3.0-or-later. |
 
 ## PHP
 
@@ -176,8 +178,8 @@ The owner gets an issue, and so an email, in four cases:
   sockets, sodium, sqlite3, tokenizer, xml, xmlreader, xmlwriter, xsl, zip and zlib.
 - **Shared, turned on in php.ini:** apcu, gmp, igbinary, imagick, mailparse, memcached (with
   igbinary, without SASL), mongodb (with OpenSSL and zlib, without client-side encryption), pcov,
-  pgsql, pdo_pgsql, redis (with igbinary), sqlsrv, pdo_sqlsrv, tidy, xdebug, yaml, and opcache for
-  8.2 to 8.4. From 8.5 on opcache is always built in. pgsql and pdo_pgsql contain a static libpq 18
+  pgsql, pdo_pgsql, redis (with igbinary), sqlsrv, pdo_sqlsrv, swoole for 8.2 to 8.5 (with OpenSSL,
+  curl and sockets), tidy, xdebug, yaml, and opcache for 8.2 to 8.4. From 8.5 on opcache is always built in. pgsql and pdo_pgsql contain a static libpq 18
   with its own OpenSSL. imagick contains a static ImageMagick 7 with PNG, JPEG, WebP and FreeType, built with zero configuration.
   memcached contains a static libmemcached. mongodb contains libmongoc from its own source. tidy
   contains a static tidy-html5.
@@ -202,6 +204,8 @@ Known choices:
   drivers of Homebrew in `/opt/homebrew/etc`.
 - **Two versions of msphpsql:** version 5.14 refuses PHP 8.2 and 8.3. So they get sqlsrv and
   pdo_sqlsrv 5.13.
+- **swoole:** version 6.3 refuses PHP 8.6, and version 6.4 will support it. Its own FTP and SSH2
+  parts are off, because swoole then does not load next to the ftp of PHP.
 - **Extensions from git or a test release:** igbinary for all PHP versions, and for PHP 8.6 also
   Xdebug, Redis, pcov, APCu, YAML, Imagick and memcached. Their releases do not support PHP 8.6
   yet. Each one moves to a release by itself, see [Automatic updates](#automatic-updates).
