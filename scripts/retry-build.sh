@@ -1,6 +1,7 @@
 #!/bin/bash
 #
-# Starts the Build of main again when commits after its last successful run are not built:
+# Starts the Build of main again when commits after its last successful run are not built. When
+# all of them are built and the newest run passed, it closes the issue "Build failed":
 #
 #   GH_TOKEN=... scripts/retry-build.sh
 #
@@ -30,6 +31,13 @@ waiting="$(git -C "$root" log --format=%h "$base..HEAD" -- build.sh lib licenses
 
 if [ -z "$waiting" ]; then
     echo "Every commit that starts a Build is built."
+    newest="$(gh run list --repo "$repo" --workflow build.yml --branch main --limit 1 --json conclusion --jq '.[0].conclusion')"
+    number="$(gh issue list --repo "$repo" --state open --search 'in:title "Build failed"' --json number --jq '.[0].number // ""')"
+
+    if [ "$newest" = "success" ] && [ -n "$number" ]; then
+        gh issue close "$number" --repo "$repo" --comment "The last Build passed, and every commit that starts a Build is built."
+    fi
+
     exit 0
 fi
 

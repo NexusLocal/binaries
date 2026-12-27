@@ -272,7 +272,17 @@ update_support() {
     echo "- support of $name $line: security fixes end on $current -> $newest" >> "$summary"
 }
 
-"$root/scripts/check-updates.sh" > "$work/check.txt"
+# A server can be away for some minutes, for example ftp.gnu.org. So the check runs again later,
+# before the owner gets an issue for it.
+for attempt in 1 2 3; do
+    "$root/scripts/check-updates.sh" > "$work/check.txt"
+    grep "could not be read" "$work/check.txt" || break
+
+    if [ "$attempt" -lt 3 ]; then
+        echo "The check starts again in 10 minutes."
+        sleep 600
+    fi
+done
 
 sed -nE 's/^- ([^ :]+): ([^ ]+) -> ([^ ]+)$/\1 \2 \3/p' "$work/check.txt" | while read -r name current newest; do
     update_source "$name" "$current" "$newest"

@@ -121,8 +121,10 @@ The owner gets an issue, and so an email, in four cases:
 - **A manifest waits for its signature:** run `scripts/sign-manifest.sh`. One run signs the newest
   draft, which holds the changes of each older draft.
 - **Automatic update failed:** a download, a checksum or a signature failed, or a package has a new
-  major version.
-- **Build failed:** a build, a test or a publication failed on `main`.
+  major version. A version that could not be read gets two more checks, 10 minutes apart, before
+  there is an issue.
+- **Build failed:** a build, a test or a publication failed on `main`. The workflow closes this issue
+  when a later Build passed and no commit waits for a build.
 - **New version line:** `scripts/check-lines.sh` found a new line upstream, for example PHP 8.6
   or Node.js 27. A new line needs a choice of the owner, so the workflow adds nothing.
 
